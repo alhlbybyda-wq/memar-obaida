@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>مِعمار عبيدا الحلبي</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f5;color:#172033}
+header{position:sticky;top:0;z-index:20;background:#0f172a;color:#fff;padding:14px 16px;box-shadow:0 4px 18px #0003}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border:2px solid #c9a227;border-radius:14px;display:grid;place-items:center;font-size:28px;color:#f3c94b;font-weight:800}
+h1{margin:0;font-size:24px}.sub{color:#f3c94b;font-weight:700}.ver{margin-inline-start:auto;background:#ffffff1c;padding:6px 10px;border-radius:999px;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:#fff;position:sticky;top:80px;z-index:19;border-bottom:1px solid #dde3ea}
+nav button{white-space:nowrap;border:1px solid #cfd8e3;background:#fff;border-radius:999px;padding:10px 15px;font-weight:700;cursor:pointer}
+nav button.active{background:#0f172a;color:#fff;border-color:#0f172a}
+main{max-width:980px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(135deg,#0f172a,#243656);color:#fff;border-radius:24px;padding:26px;margin-bottom:16px}
+.hero h2{font-size:34px;margin:0 0 6px}.hero p{color:#dbe4f3;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 5px 18px #14213d14;margin-bottom:14px}
+.card h3{margin-top:0}.big{font-size:34px}.muted{color:#667085;line-height:1.7}
+button.primary,.btn{background:#c9a227;color:#111827;border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer}
+button.secondary{background:#e8edf4;color:#172033;border:0;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer}
+button.danger{background:#fee4e2;color:#b42318;border:0;border-radius:12px;padding:10px 14px;font-weight:800}
+label{display:block;font-weight:800;margin:12px 0 6px}input,select,textarea{width:100%;padding:13px;border:1px solid #cfd8e3;border-radius:14px;font:inherit;background:#fff}
+textarea{min-height:150px;direction:ltr;text-align:left}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;overflow:hidden}th,td{padding:10px;border-bottom:1px solid #e5eaf1;text-align:right;vertical-align:middle}
+th{background:#f4f6f9}td input{padding:9px}.total{font-size:22px;font-weight:900;color:#0f172a}.warn{background:#fffaeb;border:1px solid #fedf89;padding:12px;border-radius:14px;line-height:1.7}
+#stage{cursor:crosshair;position:relative;background-color:#000;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:28px 28px;border:2px solid #155e75;border-radius:18px;height:min(72vh,680px);min-height:500px;overflow:hidden;touch-action:none}
+#stage:fullscreen{height:100%;border-radius:0}
+#planImg{position:absolute;left:0;top:0;display:none;user-select:none;-webkit-user-drag:none;transform-origin:0 0;max-width:none}
+#thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#dxfSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:none}
+#savedSvg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.point{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;background:transparent;border:3px solid #22d3ee;box-shadow:0 0 0 1px #000c,0 3px 12px #0009;pointer-events:none;z-index:5;font-size:0}
+.point:before,.point:after{content:"";position:absolute;background:#e0faff;box-shadow:0 0 3px #000}
+.point:before{left:50%;top:-9px;bottom:-9px;width:2px;margin-left:-1px}
+.point:after{top:50%;left:-9px;right:-9px;height:2px;margin-top:-1px}
+.point.selected{border-color:#fff;box-shadow:0 0 0 3px #22d3ee88,0 3px 12px #0009}
+.stageOverlay{direction:ltr;position:absolute;left:10px;top:10px;z-index:8;display:flex;background:#222d;border-radius:12px;overflow:hidden}
+.stageOverlay button{background:transparent;color:#fff;border:0;font-size:28px;font-weight:900;width:54px;height:52px;cursor:pointer}
+#savedBtn{position:absolute;right:12px;bottom:12px;z-index:8;background:#222d;color:#fff;border:0;border-radius:14px;width:58px;height:58px;font-size:27px;cursor:pointer}
+#snapMark{position:absolute;width:18px;height:18px;margin:-9px;border:3px solid #facc15;transform:rotate(45deg);pointer-events:none;z-index:6;display:none;box-shadow:0 0 8px #000}
+.crossLine{position:absolute;pointer-events:none;z-index:1;display:none}
+#crossH{left:0;right:0;border-top:2px dashed #22d3ee99}
+#crossV{top:0;bottom:0;border-left:2px dashed #22d3ee99}
+#dimLabel{position:absolute;transform:translate(-50%,-50%);background:transparent;color:#fff;padding:0;font-weight:500;font-size:var(--dimSize,46px);line-height:1;direction:ltr;white-space:nowrap;pointer-events:none;z-index:5;display:none;text-shadow:2px 2px 4px #000,-1px -1px 3px #000}
+#dimLabel small{font-size:.42em;font-weight:800;margin-left:4px}
+#lens{position:absolute;right:10px;top:10px;width:150px;height:150px;border-radius:16px;border:3px solid #e5e7eb;pointer-events:none;display:none;background-repeat:no-repeat;background-color:#000;z-index:6;box-shadow:0 8px 24px #000a;overflow:hidden}
+#lens:before,#lens:after{content:"";position:absolute;background:#38bdf8;z-index:2}
+#lens:before{left:50%;top:18%;bottom:18%;width:3px;margin-left:-1px}
+#lens:after{top:50%;left:18%;right:18%;height:3px;margin-top:-1px}
+#lensLabel{position:absolute;left:0;right:0;bottom:0;background:#000c;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:4px;z-index:3}
+.measureTools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toolBtn{flex:1;min-width:82px;border:2px solid #cfd8e3;background:#eef2f7;color:#172033;border-radius:14px;padding:13px 8px;font-weight:900;font-size:16px;cursor:pointer}
+.toolBtn.active{background:#0284c7;border-color:#0284c7;color:#fff}
+.toolBtn.zoom{flex:0 0 54px;min-width:54px;font-size:22px}
+.readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.readBox{background:#0f172a;color:#fff;border-radius:16px;padding:10px 6px;text-align:center;min-width:0}
+.readBox small{display:block;color:#f3c94b;font-weight:900;font-size:13px;white-space:nowrap}
+.readBox b{display:block;direction:ltr;font-size:clamp(13px,4vw,23px);letter-spacing:-.5px;white-space:nowrap;overflow:hidden}
+.optionsGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checkLine{display:flex;align-items:center;gap:10px;font-weight:900;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:13px;margin-top:12px}
+.checkLine input{width:24px;height:24px;flex:0 0 auto}
+.calibBox{border:2px solid #38bdf8;background:#f0f9ff;border-radius:18px;padding:14px;margin:14px 0}
+.nudgeRow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:10px 0}
+.nudgeRow button{flex:1;min-width:58px}
+.measureCard{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:12px;margin:8px 0}
+.measureCard b{direction:ltr}
+.cadBar{background:#06b6d4;color:#fff;border-radius:14px;padding:13px 14px;text-align:center;font-size:19px;font-weight:800;line-height:1.55;margin:12px 0}
+.cadToolbar{direction:ltr;background:#2b2b2b;color:#fff;display:flex;align-items:center;gap:4px;padding:8px;flex-wrap:wrap}
+.cadToolbar button{background:transparent;color:#fff;border:0;border-radius:10px;min-width:52px;height:52px;font-size:21px;font-weight:900;cursor:pointer}
+.cadToolbar .markCheck{direction:rtl;display:flex;align-items:center;gap:9px;font-weight:800;line-height:1.35;flex:1;min-width:170px;cursor:pointer}
+.cadToolbar .markCheck input{width:27px;height:27px;flex:0 0 auto}
+.colorDot{display:inline-block;width:34px;height:34px;border-radius:9px;background:#22d3ee;vertical-align:middle}
+.precisionLabel{display:block;font-size:13px;color:#67e8f9;direction:ltr}
+.cadPanel{direction:ltr;background:#242424;color:#fff;display:grid;grid-template-columns:96px 1fr;border-top:2px solid #555;margin-bottom:14px}
+.cadSide{border-right:2px solid #555;display:grid;grid-template-rows:1fr 1fr}
+.cadSide .cadIcon{display:grid;place-items:center;font-size:27px;border-bottom:2px solid #555}
+.cadSide .cadChecks{display:flex}
+.cadSide .cadChecks button{flex:1;background:transparent;color:#fff;border:0;font-size:38px;cursor:pointer}
+.cadRows{direction:rtl}
+.cadRow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid #555;font-size:19px}
+.cadRow:last-child{border-bottom:0}
+.cadRow b{direction:ltr;font-size:25px;font-weight:500;white-space:nowrap}
+.writtenBox{border:2px solid #06b6d4;background:#ecfeff;border-radius:18px;padding:14px;margin:14px 0}
+.textChips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.textChip{border:2px solid #0891b2;background:#fff;color:#164e63;border-radius:999px;padding:9px 13px;font-weight:900;direction:ltr;cursor:pointer}
+#writtenResult,#verifyBox{margin-top:10px}
+@media(max-width:520px){.cadPanel{grid-template-columns:78px 1fr}.cadRow{font-size:17px;padding:9px 10px}.cadRow b{font-size:21px}#dimLabel{font-size:var(--dimSize,40px)}}
+
+@media(max-width:520px){#stage{min-height:430px}#lens{width:124px;height:124px}.optionsGrid{grid-template-columns:1fr 1fr}.toolBtn{min-width:70px;padding:12px 4px}}
+.levelWrap{display:grid;place-items:center;padding:10px}.level{width:230px;height:230px;border-radius:50%;border:8px solid #0f172a;background:radial-gradient(circle,#fff 0 18%,#eef4ff 19% 38%,#fff 39%);position:relative}
+.bubble{width:54px;height:54px;border-radius:50%;background:#f3c94b;border:3px solid #92700c;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.cross{position:absolute;background:#98a2b3}.cross.h{left:12px;right:12px;top:50%;height:2px}.cross.v{top:12px;bottom:12px;left:50%;width:2px}
+.pill{display:inline-block;background:#eef4ff;border-radius:999px;padding:6px 10px;margin:3px;font-weight:700}
+footer{text-align:center;color:#667085;padding:24px}
+.choiceRow{display:flex;gap:8px;flex-wrap:wrap}.choice{flex:1;min-height:56px;border:2px solid #cfd8e3;background:#fff;border-radius:14px;padding:10px 8px;font-weight:900;cursor:pointer;font-size:16px;color:#172033}.choice.active{background:#0f172a;color:#f3c94b;border-color:#c9a227}
+.itemCard{border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin:12px 0;background:#fbfcfe}.itemHead{display:flex;justify-content:space-between;align-items:center;font-size:19px}.itemGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lineTotal{margin-top:10px;background:#eef4ff;border-radius:12px;padding:11px;font-weight:900}
+input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions button,.actions .btnLink{flex:1;min-width:150px;text-align:center}
+.btnLink{display:inline-block;background:#12b76a;color:#fff;border-radius:14px;padding:13px 18px;font-weight:900;text-decoration:none}
+.drop{border:2px dashed #98a2b3;border-radius:18px;padding:22px;text-align:center;background:#f8fafc;cursor:pointer;font-weight:900;line-height:1.8}
+.drop.over{border-color:#c9a227;background:#fffaeb}.ok{background:#ecfdf3;border:1px solid #a6f4c5;padding:12px;border-radius:14px;line-height:1.8;margin:8px 0}
+.err{background:#fef3f2;border:1px solid #fecdca;padding:12px;border-radius:14px;line-height:1.8;margin:8px 0}
+.fileCard{border:1px solid #e2e8f0;border-radius:18px;padding:14px;margin:12px 0;background:#fbfcfe}.fileCard h4{margin:0 0 6px;font-size:18px;word-break:break-word}
+.exportBox{border:2px solid #c9a227;border-radius:18px;padding:14px;margin:12px 0;background:#fffdf5}.exportBox textarea{min-height:130px}
+#filePreview img{max-width:100%;border-radius:14px}#filePreview iframe{width:100%;height:520px;border:1px solid #cfd8e3;border-radius:14px;background:#fff}
+#filePreview pre{white-space:pre-wrap;direction:ltr;text-align:left;background:#f8fafc;padding:12px;border-radius:14px;max-height:320px;overflow:auto}
+@media(max-width:640px){nav{top:80px}.hero h2{font-size:28px}th,td{padding:8px 5px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">م</div><div><h1>مِعمار</h1><div class="sub">عبيدا الحلبي · MI'MAR</div></div><div class="ver">1.5.4</div></div></header>
+<nav id="nav">
+<button data-page="home" class="active">البداية</button><button data-page="projects">مشاريعي</button><button data-page="measure">القياس والميزان</button><button data-page="supplies">المستلزمات والأسعار</button><button data-page="import">الملفات والتصدير</button><button data-page="settings">الإعدادات</button><button data-page="about">عن مِعمار</button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="hero"><h2>نقطة، خط، قياس مضبوط</h2><p>قياس المخطط بالخيط والزاوية، حساب الكميات، وتسعير كل بند بالعملة المتفق عليها.</p>
+<button class="primary" id="installBtn">⬇ تثبيت التطبيق</button>
+<p id="installNote" class="muted" style="color:#dbe4f3">زر التثبيت بيشتغل نظامي بعد نشر النسخة على رابطها الخاص وفتحها بكروم.</p></div>
+<div class="grid">
+<div class="card"><div class="big">📐</div><h3>قياس جديد</h3><p class="muted">اسحب النقطة مثل الخيط، والزاوية والمسافة بيتحركوا معك مباشرة.</p><button class="secondary" onclick="go('measure')">افتح القياس</button></div>
+<div class="card"><div class="big">📥</div><h3>الملفات المستلمة والتصدير</h3><p class="muted">مشاريع المهندسين: DXF وPDF وصورة مخطط ونسخة مِعمار وأسعار CSV، مع تصدير ومشاركة.</p><button class="secondary" onclick="go('import')">افتح الملفات</button></div>
+<div class="card"><div class="big">🧱</div><h3>المستلزمات والأسعار</h3><p class="muted">كميات تقديرية قابلة للتعديل، وسعر لكل نوع لحاله.</p><button class="secondary" onclick="go('supplies')">احسب وسعّر</button></div>
+<div class="card"><div class="big">🗂️</div><h3>مشاريعي</h3><p class="muted">مشاريعك وقياساتك محفوظة على نفس الجهاز.</p><button class="secondary" onclick="go('projects')">افتح مشاريعي</button></div>
+</div></section>
+
+<section id="projects" class="page">
+<div class="card"><h3>مشروع جديد</h3><div class="row"><div><label>اسم المشروع</label><input id="pName" placeholder="مثال: بيت السكري"></div>
+<div><label>مساحة الأرضية م²</label><input id="pArea" type="text" inputmode="decimal" class="num"></div>
+<div><label>عدد الطوابق</label><input id="pFloors" type="text" inputmode="decimal" class="num" value="1"></div></div>
+<p><button class="primary" onclick="addProject()">حفظ المشروع</button> <button class="secondary" onclick="go('import')">استيراد ملف</button></p></div>
+<div id="projectList"></div>
+<div class="card"><h3>النسخة الاحتياطية والتصدير</h3><p class="muted">النسخة بتشمل المشاريع والقياسات والأسعار والكميات والعملة ونوع العمل والأجرة.</p>
+<div class="actions"><button class="secondary" onclick="exportBackup('projectExportOut')">نسخة JSON</button><button class="secondary" onclick="copyBackup('projectExportOut')">نسخ النسخة</button><button class="secondary" onclick="go('import')">كل الملفات والتصدير</button></div>
+<div id="projectExportOut"></div></div>
+</section>
+
+<section id="measure" class="page">
+<div class="card"><h3>📐 قياس المخطط متل برنامج CAD</h3>
+<label>صورة المخطط أو ملف DXF</label><input type="file" accept="image/*,.dxf,.svg" id="planFile">
+<div id="planInfo" class="muted">لسا ما في مخطط. ارفع صورة، أو ملف DXF من المهندس حتى ينقرأ الرسم والنصوص متل ما هي مكتوبة.</div>
+<p class="muted">نقرة لبداية المقطع، سحب للخط المستقيم، ونقرة ثانية للنهاية. العلامة الدائرية بتنسحب لضبط النقطة، والتقاط الأطراف بيقرّبها على خطوط المخطط.</p>
+<div id="measureStep" class="cadBar">اسحب علامة النقطة الدائرية لضبط موضع النقطة أو تحديد النقطة الأولى لمقطع الخط الجديد</div>
+<div class="measureTools">
+<button class="toolBtn active" data-tool="measure" onclick="setTool('measure')">📏 قياس</button>
+<button class="toolBtn" data-tool="pan" onclick="setTool('pan')">✋ تحريك</button>
+<button class="toolBtn" data-tool="calibrate" onclick="setTool('calibrate')">🎯 معايرة</button>
+<button class="toolBtn zoom" onclick="zoomPlan(1.3)" aria-label="تكبير">+</button>
+<button class="toolBtn zoom" onclick="zoomPlan(1/1.3)" aria-label="تصغير">−</button>
+<button class="toolBtn" onclick="fitPlan()">⛶ احتواء</button>
+<button class="toolBtn" onclick="fullscreenPlan()">ملء الشاشة</button>
+</div>
+<div id="stage"><img id="planImg" alt="">
+<svg id="dxfSvg"><g id="dxfLayer"></g></svg><svg id="savedSvg" preserveAspectRatio="none"></svg>
+<div class="crossLine" id="crossH"></div><div class="crossLine" id="crossV"></div>
+<svg id="thread" preserveAspectRatio="none"><line id="line" stroke="#22d3ee" stroke-width="4" stroke-linecap="round"/><line id="tickA" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/><line id="tickB" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/></svg>
+<div class="point" id="ptA"></div><div class="point" id="ptB"></div><div id="snapMark"></div><div id="dimLabel"></div>
+<div class="stageOverlay"><button onclick="resetMeasure()" aria-label="إلغاء القياس">✕</button><button onclick="undoMeasure()" aria-label="تراجع">↩</button></div>
+<button id="savedBtn" onclick="document.getElementById('measureList').scrollIntoView({behavior:'smooth'})" aria-label="القياسات المحفوظة">📋</button>
+<div id="lens"><span id="lensLabel">المكبّرة ×2.6</span></div></div>
+<div class="cadToolbar">
+<button onclick="cycleLabelSize()" aria-label="حجم رقم المقاس">A↕</button>
+<button onclick="cycleLineColor()" aria-label="لون خط القياس"><span class="colorDot" id="colorDot"></span></button>
+<button onclick="cycleDecimals()" aria-label="دقة المقاس">📏<span class="precisionLabel" id="precisionLabel">0.0000</span></button>
+<button onclick="document.getElementById('measureOptions').scrollIntoView({behavior:'smooth'})" aria-label="إعدادات القياس">⚙️📏</button>
+<label class="markCheck"><input type="checkbox" id="markResult" checked onchange="drawMeasure()"> تحقق من النتيجة وضع علامة عليها في الرسم</label>
+</div>
+<div class="cadPanel">
+<div class="cadSide"><div class="cadIcon">⊕</div><div class="cadChecks"><button onclick="saveMeasure()" aria-label="حفظ القياس">✓</button><button onclick="resetMeasure()" aria-label="إلغاء">✕</button></div></div>
+<div class="cadRows">
+<div class="cadRow"><span>الطول</span><b id="readLength">—</b></div>
+<div class="cadRow"><span>الزاوية</span><b id="readAngle">—</b></div>
+<div class="cadRow"><span>زيادة X</span><b id="readDX">—</b></div>
+<div class="cadRow"><span>زيادة Y</span><b id="readDY">—</b></div>
+</div></div>
+<div id="measureOut" class="total"></div>
+<div class="writtenBox"><h3>🔎 قراءة المكتوب على المخطط</h3>
+<p class="muted">اكتب الرقم أو الرمز متل ما هو مكتوب، مثال: <b dir="ltr">315</b> أو <b dir="ltr">L=735 Alt</b> أو <b dir="ltr">34Φ10/20</b> أو <b dir="ltr">KZ38 30/50</b>. إذا فتحت ملف DXF، نصوص المخطط بتطلع تحت كأزرار جاهزة.</p>
+<div class="row"><div><label>المكتوب على المخطط</label><input id="writtenText" dir="ltr" placeholder="315"></div>
+<div><label>وحدة الرقم إذا كان بعد</label><select id="writtenUnit"><option value="cm" selected>سنتيمتر سم</option><option value="m">متر م</option><option value="mm">ميليمتر مم</option></select></div></div>
+<div class="actions"><button class="primary" onclick="interpretWritten()">فسّر المكتوب</button>
+<button class="secondary" onclick="startWrittenCalibration()">قيس طرفي المكتوب وعاير</button></div>
+<div id="writtenResult"></div><div id="verifyBox"></div><div id="dxfTexts" class="textChips"></div></div>
+
+<div class="optionsGrid" id="measureOptions">
+<div><label>وحدة عرض المقاس</label><select id="measureUnit" onchange="drawMeasure()"><option value="m">متر م</option><option value="cm">سنتيمتر سم</option><option value="mm">ميليمتر مم</option></select></div>
+<div><label>دقة الأرقام</label><select id="measureDecimals" onchange="drawMeasure()"><option value="2">خانتين 0.00</option><option value="3">3 خانات 0.000</option><option value="4" selected>4 خانات 0.0000</option></select></div>
+<div><label>تثبيت الزاوية</label><select id="snapAngle" onchange="drawMeasure()"><option value="free">حر</option><option value="15">كل 15°</option><option value="90">أفقي / عمودي</option></select></div>
+<div><label>خطوة التعديل الدقيق</label><select id="nudgeStep"><option value="px1">نقطة صورة وحدة</option><option value="px5">5 نقاط صورة</option><option value="m001">0.01 م</option><option value="m005">0.05 م</option></select></div>
+<div><label>وحدة ملف DXF إذا ما كانت مكتوبة فيه</label><select id="dxfUnit" onchange="setDXFUnit()"><option value="auto" selected>تلقائي من الملف</option><option value="m">المخطط بالمتر</option><option value="cm">المخطط بالسنتيمتر</option><option value="mm">المخطط بالميليمتر</option></select></div>
+</div>
+<label class="checkLine"><input type="checkbox" id="snapEndpoint" checked onchange="drawMeasure()"> التقاط أطراف الخطوط والتقاطعات متل CAD</label>
+<label class="checkLine"><input type="checkbox" id="showLens" onchange="drawMeasure()"> إظهار المكبّرة ×2.6</label>
+<label class="checkLine"><input type="checkbox" id="snapGrid" onchange="drawMeasure()"> مغناطيس شبكة 5 سم بعد المعايرة</label>
+<div class="nudgeRow">
+<button class="secondary" onclick="selectPoint('A')">تعديل النقطة 1</button>
+<button class="secondary" onclick="selectPoint('B')">تعديل النقطة 2</button>
+<button class="secondary" onclick="nudgePoint(0,-1)">⬆</button>
+<button class="secondary" onclick="nudgePoint(0,1)">⬇</button>
+<button class="secondary" onclick="nudgePoint(1,0)">➡</button>
+<button class="secondary" onclick="nudgePoint(-1,0)">⬅</button>
+</div>
+<div class="calibBox"><h3>🎯 معايرة المقياس</h3>
+<p class="muted">قيس خط بتعرف طوله الحقيقي من المخطط، اكتب طوله هون، وكبس تطبيق المعايرة. بعدها كل المقاسات بتطلع بالوحدة المختارة.</p>
+<div class="row"><div><label>طول الخط المعروف</label><input id="known" type="text" inputmode="decimal" class="num" placeholder="مثال: 12.40"></div>
+<div><label>وحدة الطول المعروف</label><select id="knownUnit"><option value="m">متر</option><option value="cm">سنتيمتر</option><option value="mm">ميليمتر</option></select></div></div>
+<p><button class="primary" onclick="calibrate()">تطبيق المعايرة</button></p>
+<div id="scaleInfo" class="warn">لسا بلا معايرة، المقاس الحالي بنقاط الصورة.</div></div>
+<div class="row"><div><label>اسم القياس</label><input id="mName" placeholder="مثال: واجهة المحل"></div></div>
+<div id="chainInfo"></div>
+<div class="actions"><button class="primary" onclick="saveMeasure()">✓ حفظ القياس</button>
+<button class="secondary" onclick="addSegment()">＋ مقطع جديد من النهاية</button>
+<button class="secondary" onclick="undoMeasure()">↩ تراجع</button>
+<button class="danger" onclick="resetMeasure()">✕ قياس جديد</button></div>
+<div id="measureList"></div>
+<div class="actions"><button class="secondary" onclick="exportMeasurements('measureExportOut')">تصدير القياسات CSV</button><button class="secondary" onclick="exportDXF('measureExportOut')">تصدير مخطط DXF</button></div>
+<div id="measureExportOut"></div></div>
+
+<div class="card"><h3>أداة الغرفة</h3><div class="row"><div><label>الطول م</label><input oninput="roomCalc(true)" id="roomL" type="text" inputmode="decimal" class="num"></div>
+<div><label>العرض م</label><input oninput="roomCalc(true)" id="roomW" type="text" inputmode="decimal" class="num"></div><div><label>الارتفاع م</label><input oninput="roomCalc(true)" id="roomH" type="text" inputmode="decimal" class="num" value="3"></div></div>
+<p><button class="primary" onclick="roomCalc()">احسب الغرفة</button></p><div id="roomOut" class="total"></div></div>
+
+<div class="card"><h3>الميزان</h3><div class="levelWrap"><div class="level"><div class="cross h"></div><div class="cross v"></div><div class="bubble" id="bubble"></div></div></div>
+<p style="text-align:center"><button class="primary" onclick="enableLevel()">تفعيل الميزان</button></p><div id="levelOut" class="total" style="text-align:center">حط التلفون على السطح واضغط تفعيل</div></div>
+</section>
+
+<section id="supplies" class="page">
+<div class="card"><h3>حساب الكميات</h3><div class="warn">الكميات تقدير أولي للهيكل والإكساء، وكل كمية قابلة للتعديل يدوياً قبل التسعير. لا تعتمدها نهائية بدون مراجعة المخطط.</div>
+<div class="row"><div><label>مساحة الأرضية م²</label><input oninput="calcSupplies(true)" id="sArea" type="text" inputmode="decimal" class="num" value="100"></div>
+<div><label>عدد الطوابق</label><input oninput="calcSupplies(true)" id="sFloors" type="text" inputmode="decimal" class="num" value="1"></div>
+<div><label>طول الجدران م</label><input oninput="calcSupplies(true)" id="sWallL" type="text" inputmode="decimal" class="num" value="40"></div>
+<div><label>ارتفاع الجدار م</label><input oninput="calcSupplies(true)" id="sWallH" type="text" inputmode="decimal" class="num" value="3"></div>
+<div><label>مساحة البلاط م²</label><input oninput="calcSupplies(true)" id="sTile" type="text" inputmode="decimal" class="num" value="100"></div></div>
+<p><button class="primary" onclick="calcSupplies(true)">احسب الكميات من جديد</button></p></div>
+
+<div class="card"><h3>الأسعار والتكلفة</h3>
+<label>عملة الاتفاق</label><div class="choiceRow">
+<button type="button" class="choice" data-cur="USD" onclick="setCurrency('USD')">💵 دولار $</button>
+<button type="button" class="choice" data-cur="SYP" onclick="setCurrency('SYP')">سوري ل.س</button>
+<button type="button" class="choice" data-cur="TRY" onclick="setCurrency('TRY')">تركي ₺</button></div>
+<label>نوع العمل</label><div class="choiceRow">
+<button type="button" class="choice" data-work="هيكل عظم" onclick="setWork('هيكل عظم')">هيكل عظم</button>
+<button type="button" class="choice" data-work="إكساء وتشطيب" onclick="setWork('إكساء وتشطيب')">إكساء وتشطيب</button>
+<button type="button" class="choice" data-work="ترميم" onclick="setWork('ترميم')">ترميم</button>
+<button type="button" class="choice" data-work="عمل مقطوع" onclick="setWork('عمل مقطوع')">عمل مقطوع</button></div>
+<label>أجرة العمل</label><div class="choiceRow">
+<button type="button" class="choice" data-labor="lump" onclick="setLaborMode('lump')">مقطوعة</button>
+<button type="button" class="choice" data-labor="perM2" onclick="setLaborMode('perM2')">بالمتر</button></div>
+<label id="laborLabel">قيمة الأجرة المقطوعة</label><input id="labor" type="text" inputmode="decimal" class="num" value="0" oninput="setLabor(this.value)">
+<p class="muted">تغيير العملة ما بيحوّل الأسعار لحاله. اكتب كل سعر بالعملة المتفق عليها.</p>
+<div id="supplyBody"></div>
+<div id="supplyTotals" style="margin-top:16px;line-height:2"></div>
+<div class="actions"><button class="secondary" onclick="exportEstimate('supplyExportOut')">كشف المستلزمات CSV</button><button class="secondary" onclick="exportSummary('supplyExportOut')">ملخص واتساب</button><button class="secondary" onclick="exportReport('supplyExportOut')">تقرير للطباعة</button></div>
+<div id="supplyExportOut"></div></div>
+</section>
+
+<section id="import" class="page">
+<div class="card"><h3>📥 استيراد المشاريع المستلمة</h3>
+<p class="muted">اختر ملف واحد أو أكثر من واتساب أو التنزيلات. بيقرأ: <b>نسخة مِعمار JSON</b>، <b>مخطط DXF</b>، <b>SVG</b>، <b>أسعار CSV/TXT</b>، <b>صورة مخطط</b>، وبيحفظ <b>PDF</b> للعرض. ملف <b>DWG</b> بينحفظ وبينبّهك تطلب من المهندس DXF أو PDF لأنه ما بينقرأ بالمتصفح.</p>
+<div class="drop" id="dropZone">اضغط هون لاختيار الملفات المستلمة<br><span class="muted">أو اسحبها وحطها هون إذا عم تشتغل من كمبيوتر</span></div>
+<input type="file" id="importFile" multiple accept="*/*" style="margin-top:12px">
+<label>أو الصق محتوى الملف هون</label><textarea id="importText" placeholder="الصق JSON أو DXF أو أسعار CSV هون"></textarea>
+<div class="actions"><button class="primary" style="background:#12b76a;color:#fff" onclick="doImport()">استيراد النص الملصق</button>
+<button class="secondary" onclick="pasteClipboard()">لصق من الحافظة</button></div>
+<div id="importOut"></div></div>
+
+<div class="card"><h3>🗂️ المشاريع والملفات المستلمة</h3>
+<p class="muted">محفوظة على نفس الجهاز، وتقدر تعاينها أو تفتحها بالمستلزمات أو تنزّل الأصلي أو تشاركه أو تحذفه.</p>
+<div class="actions"><button class="secondary" onclick="renderReceived()">تحديث القائمة</button></div>
+<div id="receivedList"></div><div id="filePreview"></div></div>
+
+<div class="card"><h3>📤 التصدير والمشاركة</h3>
+<p class="muted">إذا التنزيل ما اشتغل من معاينة الملف، استعمل <b>مشاركة</b> أو <b>نسخ المحتوى</b> من نفس المربع اللي بيطلع تحت. ما في زر بيشتغل بصمت.</p>
+<div class="actions">
+<button class="secondary" onclick="exportBackup('exportOut')">نسخة احتياطية JSON</button>
+<button class="secondary" onclick="exportEstimate('exportOut')">كشف المستلزمات CSV</button>
+<button class="secondary" onclick="exportSummary('exportOut')">ملخص واتساب</button>
+<button class="secondary" onclick="exportMeasurements('exportOut')">القياسات CSV</button>
+<button class="secondary" onclick="exportDXF('exportOut')">مخطط DXF</button>
+<button class="secondary" onclick="exportReport('exportOut')">تقرير HTML للطباعة</button></div>
+<div id="exportOut"></div></div>
+</section>
+
+<section id="settings" class="page"><div class="card"><h3>الإعدادات</h3>
+<label>لون التطبيق</label><div><button class="secondary" onclick="setTheme('#0f172a')">كحلي</button> <button class="secondary" onclick="setTheme('#14532d')">أخضر</button> <button class="secondary" onclick="setTheme('#581c87')">بنفسجي</button> <button class="secondary" onclick="setTheme('#7f1d1d')">خمري</button></div>
+<label>اللغة</label><div><span class="pill">العربية</span><span class="pill">English</span><span class="pill">Türkçe</span></div>
+<p class="muted">واجهة هالنسخة عربية، وأسماء العملات والوحدات واضحة للاستعمال باللغات الثلاث.</p></div></section>
+
+<section id="about" class="page"><div class="card"><h3>عن مِعمار</h3><p class="muted"><b>مِعمار عبيدا الحلبي</b><br>MI'MAR · نقطة، خط، قياس مضبوط<br>إصدار 1.5.4<br>© 2026 عبيدا الحلبي</p></div></section>
+</main><footer>مِعمار عبيدا الحلبي © 2026</footer>
+<script>
+const $=id=>document.getElementById(id);
+let state={projects:[],measurements:[],prices:{},quantities:{},settings:{currency:'USD',workType:'هيكل عظم',laborMode:'lump',labor:0}};
+try{const saved=JSON.parse(localStorage.getItem('memar_v15')||'null');if(saved)state={...state,...saved,settings:{...state.settings,...(saved.settings||{})}}}catch(e){}
+state.projects=state.projects||[];state.measurements=state.measurements||[];state.prices=state.prices||{};state.quantities=state.quantities||{};state.received=state.received||[];
+function save(){try{localStorage.setItem('memar_v15',JSON.stringify(state))}catch(e){}}
+function parseNum(v){if(v===null||v===undefined)return 0;let s=String(v).trim()
+ .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+ .replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+ .replace(/[٬,\s]/g,'').replace('٫','.');
+ const n=parseFloat(s);return isNaN(n)?0:n}
+function numVal(id){return parseNum($(id).value)}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);if(b.dataset.page===p)b.scrollIntoView({inline:'center',block:'nearest'})});window.scrollTo(0,0);
+ if(p==='measure')setTimeout(()=>{if(needsFit)fitPlan();else applyView()},60)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function setTheme(c){document.querySelector('header').style.background=c;document.querySelector('meta[name=theme-color]').content=c;localStorage.setItem('memar_theme',c)}
+if(localStorage.getItem('memar_theme'))setTheme(localStorage.getItem('memar_theme'));
+
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installNote').textContent='جاهز للتثبيت على هالجهاز، اضغط زر التثبيت.'});
+$('installBtn').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else alert('إذا ما طلع التثبيت: افتح الرابط بكروم، اضغط ⋮، واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية. لازم يكون الرابط الخاص بمِعمار، مو رابط meta.ai.')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+function renderProjects(){$('projectList').innerHTML=state.projects.length?state.projects.map((p,i)=>`<div class="card"><h3>${esc(p.name||'مشروع')}</h3><p class="muted">المساحة: ${p.area||'-'} م² · الطوابق: ${p.floors||1}${p.source?' · المصدر: '+esc(p.source):''}</p><div class="actions"><button class="secondary" onclick="openProject(${i})">فتح بالمستلزمات</button><button class="secondary" onclick="exportProject(${i},'projectExportOut')">تصدير المشروع</button><button class="danger" onclick="delProject(${i})">حذف</button></div></div>`).join(''):'<div class="card muted">لسا ما في مشاريع محفوظة.</div>'}
+function addProject(){const name=$('pName').value.trim();if(!name)return alert('اكتب اسم المشروع');state.projects.push({name,area:numVal('pArea')||0,floors:numVal('pFloors')||1,created:new Date().toISOString()});save();renderProjects();alert('انحفظ المشروع')}
+function delProject(i){if(confirm('حذف المشروع؟')){state.projects.splice(i,1);save();renderProjects()}}
+function openProject(i){const p=state.projects[i];$('sArea').value=p.area||100;$('sFloors').value=p.floors||1;$('sTile').value=p.area||100;calcSupplies(true);go('supplies')}
+
+let A=null,B=null,scale=null,measureStep=0,adjustPoint=null,pressing=false;
+let tool='measure',selectedPoint='B',natW=1000,natH=700,view={s:.35,x:20,y:20},fitScale=.35;
+let pointers=new Map(),pinch=null,panStart=null;
+let planMode='image',planName='',dxfData=null,planPixels=null,chain=[];
+let writtenMeters=null,autoCalibrate=false,lastSnap=false,lineColor='#22d3ee';
+let labelSizes=[34,46,58,28],labelSizeIdx=1,dxfRawText='',needsFit=false;
+function stageRect(){return $('stage').getBoundingClientRect()}
+function toScreen(p){return{x:view.x+p.x*view.s,y:view.y+p.y*view.s}}
+function toImage(s){return{x:Math.max(0,Math.min(natW,(s.x-view.x)/view.s)),y:Math.max(0,Math.min(natH,(s.y-view.y)/view.s))}}
+function unitFactor(){return{m:1,cm:100,mm:1000}[$('measureUnit').value]||1}
+function unitName(){return{m:'م',cm:'سم',mm:'مم'}[$('measureUnit').value]||'م'}
+function decimals(){return parseInt($('measureDecimals').value||'3',10)}
+function fmtMeters(m,signed){const v=m*unitFactor();return v.toFixed(decimals())+' '+unitName()}
+function fmtAngle(a){return Math.abs(a-Math.round(a))<.05?String(Math.round(a)):a.toFixed(1)}
+function measureData(){if(!A||!B)return null;const dx=B.x-A.x,dy=B.y-A.y,px=Math.hypot(dx,dy);
+ const rawAngle=Math.abs(Math.atan2(-dy,dx)*180/Math.PI);
+ return{dxPx:dx,dyPx:dy,px:px,angle:rawAngle>90?180-rawAngle:rawAngle,
+  meters:scale?px*scale:null,dx:scale?dx*scale:null,dy:scale?-dy*scale:null}}
+function measureDist(px){return scale?fmtMeters(px*scale):px.toFixed(1)+' نقطة صورة'}
+function applyView(){const img=$('planImg');img.style.width=natW+'px';img.style.height=natH+'px';
+ img.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.s})`;
+ const layer=$('dxfLayer');if(layer)layer.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.s})`);
+ drawMeasure()}
+function fitPlan(){const r=stageRect();if(!r.width||!r.height){needsFit=true;return}needsFit=false;fitScale=Math.min(r.width/natW,r.height/natH);
+ view.s=fitScale;view.x=(r.width-natW*view.s)/2;view.y=(r.height-natH*view.s)/2;applyView()}
+function zoomPlan(factor,cx,cy){const r=stageRect();if(cx===undefined){cx=r.width/2;cy=r.height/2}
+ const ix=(cx-view.x)/view.s,iy=(cy-view.y)/view.s;
+ view.s=Math.max(fitScale*.4,Math.min(fitScale*16,view.s*factor));
+ view.x=cx-ix*view.s;view.y=cy-iy*view.s;applyView()}
+function fullscreenPlan(){const st=$('stage');if(st.requestFullscreen)st.requestFullscreen().catch(()=>fitPlan());else fitPlan()}
+document.addEventListener('fullscreenchange',()=>setTimeout(fitPlan,120));
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+ $('stage').style.cursor=t==='pan'?'grab':'crosshair';drawMeasure()}
+function analyzePlanImage(img){planPixels=null;
+ try{const k=Math.min(1,1600/Math.max(natW,natH)),w=Math.max(1,Math.round(natW*k)),hh=Math.max(1,Math.round(natH*k));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=hh;
+  const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,w,hh);
+  planPixels={w:w,h:hh,k:k,data:cx.getImageData(0,0,w,hh).data}}catch(e){planPixels=null}}
+function snapToDrawing(p){
+ if(!$('snapEndpoint')||!$('snapEndpoint').checked)return{p:p,snapped:false};
+ if(planMode==='dxf'&&dxfData&&dxfData.snapPlan&&dxfData.snapPlan.length){
+  let best=null,bd=1e18;const maxD=26/view.s;
+  dxfData.snapPlan.forEach(q=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q}});
+  if(best&&bd<=maxD)return{p:{x:best.x,y:best.y},snapped:true};
+  return{p:p,snapped:false}}
+ if(planMode!=='image'||!planPixels)return{p:p,snapped:false};
+ const pp=planPixels,radius=Math.max(8,Math.min(70,24/view.s)),ra=radius*pp.k;
+ const cx=p.x*pp.k,cy=p.y*pp.k,step=ra>34?2:1;
+ let best=null,bestScore=1e18;
+ const x0=Math.max(0,Math.floor(cx-ra)),x1=Math.min(pp.w-1,Math.ceil(cx+ra));
+ const y0=Math.max(0,Math.floor(cy-ra)),y1=Math.min(pp.h-1,Math.ceil(cy+ra));
+ for(let y=y0;y<=y1;y+=step)for(let x=x0;x<=x1;x+=step){
+  const dist=Math.hypot(x-cx,y-cy);if(dist>ra)continue;
+  const i=(y*pp.w+x)*4,r=pp.data[i],g=pp.data[i+1],b=pp.data[i+2];
+  const bright=Math.max(r,g,b),sat=bright-Math.min(r,g,b);
+  if(!((bright>95&&sat>28)||bright>165))continue;
+  const score=dist-bright/255*4;
+  if(score<bestScore){bestScore=score;best={x:x,y:y}}}
+ if(!best)return{p:p,snapped:false};
+ let sx=0,sy=0,sw=0;const cr=5;
+ for(let y=Math.max(0,best.y-cr);y<=Math.min(pp.h-1,best.y+cr);y++)
+  for(let x=Math.max(0,best.x-cr);x<=Math.min(pp.w-1,best.x+cr);x++){
+   const i=(y*pp.w+x)*4,r=pp.data[i],g=pp.data[i+1],b=pp.data[i+2];
+   const bright=Math.max(r,g,b),sat=bright-Math.min(r,g,b);
+   if(!((bright>95&&sat>28)||bright>165))continue;
+   sx+=x*bright;sy+=y*bright;sw+=bright}
+ const q=sw?{x:(sx/sw)/pp.k,y:(sy/sw)/pp.k}:{x:best.x/pp.k,y:best.y/pp.k};
+ return{p:q,snapped:true}}
+function snapPoint(p,ref){const found=snapToDrawing(p);let q={x:found.p.x,y:found.p.y};
+ lastSnap=found.snapped;
+ if($('snapGrid').checked&&!found.snapped){const step=scale?0.05/scale:5;
+  q.x=Math.round(q.x/step)*step;q.y=Math.round(q.y/step)*step}
+ const mode=$('snapAngle').value,base=ref===undefined?A:ref;
+ if(mode!=='free'&&base){const inc=parseFloat(mode),dx=q.x-base.x,dy=q.y-base.y,len=Math.hypot(dx,dy);
+  if(len>0){const raw=Math.atan2(dy,dx),snappedAng=Math.round(raw/(inc*Math.PI/180))*(inc*Math.PI/180);
+   const dev=Math.abs(raw-snappedAng)*180/Math.PI;
+   if(!found.snapped||dev<=3)q={x:base.x+Math.cos(snappedAng)*len,y:base.y+Math.sin(snappedAng)*len}}}
+ return{x:Math.max(0,Math.min(natW,q.x)),y:Math.max(0,Math.min(natH,q.y))}}
+function cycleLabelSize(){labelSizeIdx=(labelSizeIdx+1)%labelSizes.length;
+ document.documentElement.style.setProperty('--dimSize',labelSizes[labelSizeIdx]+'px');drawMeasure()}
+function cycleLineColor(){const colors=['#22d3ee','#facc15','#4ade80','#f472b6','#ffffff'];
+ lineColor=colors[(colors.indexOf(lineColor)+1)%colors.length];
+ $('colorDot').style.background=lineColor;drawMeasure()}
+function cycleDecimals(){const vals=['2','3','4'],el=$('measureDecimals');
+ el.value=vals[(vals.indexOf(el.value)+1)%vals.length];drawMeasure()}
+function chainTotals(){return chain.reduce((t,s)=>({meters:t.meters+(s.meters||0),pixels:t.pixels+(s.pixels||0)}),{meters:0,pixels:0})}
+function renderSavedMarks(){const svg=$('savedSvg');if(!svg)return;
+ let out='';
+ chain.forEach(s=>{const a=toScreen(s.A),b=toScreen(s.B);
+  out+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#facc15" stroke-width="3"/><circle cx="${a.x}" cy="${a.y}" r="5" fill="none" stroke="#facc15" stroke-width="2"/>`});
+ if($('markResult')&&$('markResult').checked)state.measurements.forEach(m=>{
+  if(!m.A||!m.B||m.planName!==planName||m.planMode!==planMode)return;
+  const a=toScreen(m.A),b=toScreen(m.B),label=m.meters!==null&&m.meters!==undefined?m.meters.toFixed(decimals()):'';
+  out+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#4ade80" stroke-width="3" stroke-dasharray="7 5"/>`+
+   `<text x="${(a.x+b.x)/2}" y="${(a.y+b.y)/2-10}" fill="#fff" font-size="19" font-weight="800" text-anchor="middle" style="paint-order:stroke;stroke:#000;stroke-width:4">${label}</text>`});
+ svg.innerHTML=out}
+function updateLens(bs){const lens=$('lens'),img=$('planImg');
+ if(!bs||!img.src||img.style.display!=='block'||!$('showLens').checked){lens.style.display='none';return}
+ const mag=2.6,size=lens.clientWidth||150;
+ lens.style.display='block';lens.style.backgroundImage=`url(${img.src})`;
+ lens.style.backgroundSize=(natW*view.s*mag)+'px '+(natH*view.s*mag)+'px';
+ lens.style.backgroundPosition=`${-((bs.x-view.x)*mag-size/2)}px ${-((bs.y-view.y)*mag-size/2)}px`}
+function drawMeasure(){const r=stageRect(),pa=$('ptA'),pb=$('ptB'),l=$('line'),d=measureData();
+ const as=A?toScreen(A):null,bs=B&&measureStep>0?toScreen(B):null;
+ pa.style.display=as?'block':'none';pb.style.display=bs?'block':'none';
+ pa.classList.toggle('selected',selectedPoint==='A');pb.classList.toggle('selected',selectedPoint==='B');
+ if(as){pa.style.left=as.x+'px';pa.style.top=as.y+'px'}
+ if(bs){pb.style.left=bs.x+'px';pb.style.top=bs.y+'px'}
+ const showLine=!!(as&&bs);l.style.display=showLine?'block':'none';
+ $('tickA').style.display=showLine?'block':'none';$('tickB').style.display=showLine?'block':'none';
+
+ if(showLine){l.setAttribute('x1',as.x);l.setAttribute('y1',as.y);l.setAttribute('x2',bs.x);l.setAttribute('y2',bs.y);
+  const dx=bs.x-as.x,dy=bs.y-as.y,len=Math.hypot(dx,dy)||1,pxn=-dy/len*13,pyn=dx/len*13;
+  [['tickA',as],['tickB',bs]].forEach(([id,p])=>{const t=$(id);
+   t.setAttribute('x1',p.x-pxn);t.setAttribute('y1',p.y-pyn);t.setAttribute('x2',p.x+pxn);t.setAttribute('y2',p.y+pyn)});
+  const lab=$('dimLabel');lab.style.display='block';
+  let nx=-dy/len,ny=dx/len;if(ny>0){nx=-nx;ny=-ny}
+  lab.style.left=Math.max(102,Math.min(r.width-102,(as.x+bs.x)/2+nx*58))+'px';
+  lab.style.top=Math.max(34,Math.min(r.height-34,(as.y+bs.y)/2+ny*34))+'px';
+  lab.innerHTML=scale?(d.meters*unitFactor()).toFixed(decimals())+'<small>'+unitName()+'</small>':d.px.toFixed(1)+'<small>px</small>';
+  const col=tool==='calibrate'?'#f59e0b':lineColor;
+  l.setAttribute('stroke',col);$('tickA').setAttribute('stroke',col);$('tickB').setAttribute('stroke',col);
+  pa.style.borderColor=col;pb.style.borderColor=col}
+ else $('dimLabel').style.display='none';
+ $('crossH').style.display=bs?'block':'none';$('crossV').style.display=bs?'block':'none';
+ if(bs){$('crossH').style.top=bs.y+'px';$('crossV').style.left=bs.x+'px'}
+ updateLens(bs);renderSavedMarks();
+ $('precisionLabel').textContent='0.'+'0'.repeat(decimals());
+ const sm=$('snapMark');
+ if(bs&&lastSnap){sm.style.display='block';sm.style.left=bs.x+'px';sm.style.top=bs.y+'px'}
+ else sm.style.display='none';
+ const zoomPct=fitScale?Math.round(view.s/fitScale*100):100;
+ $('scaleInfo').textContent=scale?
+  `✅ المعايرة ثابتة: كل 1 م = ${(1/scale).toFixed(1)} نقطة من الصورة الأصلية · تكبير المخطط ${zoomPct}%`:
+  `⚠️ لسا بلا معايرة، المقاس بنقاط الصورة · تكبير المخطط ${zoomPct}%`;
+ if(!d||measureStep===0){$('readLength').textContent='—';$('readAngle').textContent='—';
+  $('readDX').textContent='—';$('readDY').textContent='—';$('measureOut').textContent='';
+  $('measureStep').textContent=tool==='pan'?'اسحب لتحريك المخطط، وبعدين ارجع لزر قياس':
+   tool==='calibrate'?'انقر بداية البعد المكتوب على المخطط':'اسحب علامة النقطة الدائرية لضبط موضع النقطة أو تحديد النقطة الأولى لمقطع الخط الجديد';
+  $('chainInfo').innerHTML=chain.length?`<div class="ok">المقاطع المثبتة: ${chain.length} · مجموعها ${scale?fmtMeters(chainTotals().meters):chainTotals().pixels.toFixed(1)+' px'}</div>`:'';
+  return 0}
+ $('readLength').textContent=scale?fmtMeters(d.meters):d.px.toFixed(1)+' px';
+ $('readAngle').textContent=fmtAngle(d.angle);
+ $('readDX').textContent=scale?(Math.abs(d.dx)*unitFactor()).toFixed(decimals()):Math.abs(d.dxPx).toFixed(1)+' px';
+ $('readDY').textContent=scale?(Math.abs(d.dy)*unitFactor()).toFixed(decimals()):Math.abs(d.dyPx).toFixed(1)+' px';
+ const ct=chainTotals();
+ $('chainInfo').innerHTML=chain.length?`<div class="ok">المقاطع المثبتة: ${chain.length} · مجموع المقاطع مع الحالي ${scale?fmtMeters(ct.meters+(d.meters||0)):(ct.pixels+d.px).toFixed(1)+' px'}</div>`:'';
+ if(measureStep===1){$('measureStep').textContent=tool==='calibrate'?
+   'اسحب العلامة الدائرية لنهاية البعد المكتوب، وبعدين انقر النقطة الثانية':
+   'اسحب علامة النقطة الدائرية لضبط موضع النقطة أو تحديد النقطة الأولى لمقطع الخط الجديد';
+  $('measureOut').textContent='عم تقيس: '+measureDist(d.px)+' · الزاوية '+fmtAngle(d.angle)+'°'+(lastSnap?' · التقط خط المخطط ◆':'')}
+ else{$('measureStep').textContent=tool==='calibrate'?
+   'ثبت خط المعايرة، اكتب طوله الحقيقي تحت وكبس تطبيق المعايرة':
+   'اسحب علامة النقطة الدائرية لضبط موضع النقطة أو تحديد النقطة الأولى لمقطع الخط الجديد';
+  $('measureOut').textContent='المقاس: '+measureDist(d.px)+(scale?'':'، عايره حتى يطلع بالمتر')+' · الزاوية '+fmtAngle(d.angle)+'°'+(lastSnap?' · التقط خط المخطط ◆':'')}
+ verifyWritten(d);
+ return d.px}
+function pointerScreen(e){const r=stageRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+$('stage').addEventListener('pointerdown',e=>{e.preventDefault();
+ try{$('stage').setPointerCapture(e.pointerId)}catch(err){}
+ const s=pointerScreen(e);pointers.set(e.pointerId,s);
+ if(pointers.size===2){const p=[...pointers.values()];
+  pinch={dist:Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y),mid:{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2},view:{...view}};
+  pressing=false;adjustPoint=null;panStart=null;return}
+ pressing=true;
+ if(tool==='pan'){panStart={s:s,x:view.x,y:view.y};return}
+ const p=toImage(s);
+ if(measureStep===2&&A&&Math.hypot(s.x-toScreen(A).x,s.y-toScreen(A).y)<40){adjustPoint='A';selectedPoint='A';A=snapPoint(p,B);drawMeasure();return}
+ if(measureStep===2&&B&&Math.hypot(s.x-toScreen(B).x,s.y-toScreen(B).y)<40){adjustPoint='B';selectedPoint='B';B=snapPoint(p,A);drawMeasure();return}
+ if(measureStep===1){B=snapPoint(p,A);measureStep=2;adjustPoint='B';selectedPoint='B';drawMeasure();return}
+ A=snapPoint(p,null);B={x:A.x,y:A.y};measureStep=1;adjustPoint=null;selectedPoint='B';drawMeasure()});
+$('stage').addEventListener('pointermove',e=>{const s=pointerScreen(e);
+ if(pointers.has(e.pointerId))pointers.set(e.pointerId,s);
+ if(pinch&&pointers.size===2){const p=[...pointers.values()],
+   dist=Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y),mid={x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};
+  const ix=(pinch.mid.x-pinch.view.x)/pinch.view.s,iy=(pinch.mid.y-pinch.view.y)/pinch.view.s;
+  view.s=Math.max(fitScale*.4,Math.min(fitScale*16,pinch.view.s*dist/Math.max(1,pinch.dist)));
+  view.x=mid.x-ix*view.s;view.y=mid.y-iy*view.s;applyView();return}
+ if(panStart){view.x=panStart.x+(s.x-panStart.s.x);view.y=panStart.y+(s.y-panStart.s.y);applyView();return}
+ if(tool==='pan')return;
+ const p=toImage(s);
+ if(adjustPoint){if(adjustPoint==='A')A=snapPoint(p,B);else B=snapPoint(p,A);drawMeasure()}
+ else if(measureStep===1&&(pressing||e.pointerType==='mouse')){B=snapPoint(p,A);drawMeasure()}});
+function endPress(e){if(e&&e.pointerId!==undefined)pointers.delete(e.pointerId);
+ if(pointers.size<2)pinch=null;
+ pressing=false;adjustPoint=null;panStart=null;drawMeasure();
+ if(tool==='calibrate'&&measureStep===2&&e&&e.type==='pointerup'){
+  if(autoCalibrate)setTimeout(()=>calibrate(true),80);
+  else setTimeout(()=>$('known').focus(),80)}}
+$('stage').addEventListener('pointerup',endPress);$('stage').addEventListener('pointercancel',endPress);
+$('stage').addEventListener('wheel',e=>{e.preventDefault();const s=pointerScreen(e);
+ zoomPlan(e.deltaY<0?1.15:1/1.15,s.x,s.y)},{passive:false});
+$('planImg').addEventListener('load',()=>{const img=$('planImg');
+ planMode='image';planName=img.dataset.name||'صورة مخطط';dxfData=null;
+ $('dxfSvg').style.display='none';$('dxfTexts').innerHTML='';
+ natW=img.naturalWidth||1000;natH=img.naturalHeight||700;img.style.display='block';
+ const cal=state.calibration;
+ scale=(cal&&cal.name===planName&&cal.natW===natW&&cal.natH===natH)?cal.scale:null;
+ $('planInfo').textContent=`المخطط: ${planName} · أبعاد الصورة الأصلية ${natW}×${natH} نقطة`+
+  (scale?' · رجعت معايرته المحفوظة ✅':' · اكتب بعد مكتوب عليه وقيس طرفيه حتى تطلع المقاسات بالمتر');
+ analyzePlanImage(img);resetMeasure();fitPlan()});
+$('planImg').addEventListener('error',()=>{$('planInfo').textContent='⚠️ ما قدرت أفتح هالصورة، جرّب صورة ثانية'});
+$('planFile').onchange=async e=>{const f=e.target.files[0];if(f)await handleFiles([f]);e.target.value=''};
+function calibrate(fromWritten){if(measureStep!==2)return alert('كمّل خط المعايرة أول: انقر البداية، اسحب، وانقر النقطة الثانية');
+ const known=numVal('known'),px=drawMeasure();
+ const knownMeters=known*({m:1,cm:.01,mm:.001}[$('knownUnit').value]||1);
+ if(!known||!px)return alert('اكتب طول الخط المعروف');
+ scale=knownMeters/px;autoCalibrate=false;
+ state.calibration={name:planName,natW:natW,natH:natH,scale:scale,known:knownMeters};
+ save();setTool('measure');drawMeasure();
+ alert(fromWritten?'انعايرت على المكتوب ✅ المقاس هلق '+fmtMeters(knownMeters)+'، قيس خط ثاني للتحقق':
+  'تمت المعايرة ✅ هلق كل مقاس بيطلع '+unitName()+' وزيادة X وY والزاوية')}
+function resetMeasure(){A=null;B=null;measureStep=0;adjustPoint=null;chain=[];autoCalibrate=false;lastSnap=false;drawMeasure()}
+function undoMeasure(){if(measureStep===1&&chain.length){const s=chain.pop();
+   A={x:s.A.x,y:s.A.y};B={x:s.B.x,y:s.B.y};measureStep=2;drawMeasure()}
+ else if(measureStep===2){measureStep=1;drawMeasure()}
+ else if(measureStep===1)resetMeasure()}
+function addSegment(){if(measureStep!==2)return alert('ثبّت نهاية المقطع الحالي أول بنقرة ثانية');
+ const d=measureData();
+ chain.push({A:{x:A.x,y:A.y},B:{x:B.x,y:B.y},meters:d.meters,pixels:d.px,angle:d.angle,dx:d.dx,dy:d.dy});
+ A={x:B.x,y:B.y};B={x:B.x,y:B.y};measureStep=1;selectedPoint='B';lastSnap=false;drawMeasure();
+ $('measureStep').textContent='انثبت المقطع. اسحب من نفس النقطة لتحديد مقطع الخط الجديد، وبعدين انقر نهايته'}
+function selectPoint(which){selectedPoint=which;drawMeasure();
+ if(!(which==='A'?A:B))alert('حط النقطة '+ (which==='A'?'1':'2') +' على المخطط أول')}
+function nudgePoint(dx,dy){const p=selectedPoint==='A'?A:B;
+ if(!p||measureStep===0)return alert('حط نقاط القياس على المخطط أول');
+ const step=$('nudgeStep').value;let amount=1;
+ if(step==='px5')amount=5;
+ else if(step==='m001'||step==='m005'){if(!scale)return alert('هالخطوة بالمتر وبدها معايرة أول، أو اختر نقطة صورة');
+  amount=(step==='m001'?.01:.05)/scale}
+ p.x=Math.max(0,Math.min(natW,p.x+dx*amount));
+ p.y=Math.max(0,Math.min(natH,p.y+dy*amount));lastSnap=false;drawMeasure()}
+function saveMeasure(){if(measureStep!==2)return alert('لسا ما ثبت المقاس: انقر النقطة الثانية أول');
+ const d=measureData(),ct=chainTotals(),segments=chain.length+1;
+ const totalMeters=d.meters===null?null:ct.meters+d.meters;
+ const totalDx=d.dx===null?null:chain.reduce((t,s)=>t+(s.dx||0),0)+d.dx;
+ const totalDy=d.dy===null?null:chain.reduce((t,s)=>t+(s.dy||0),0)+d.dy;
+ state.measurements.push({name:$('mName').value||(segments>1?'قياس '+segments+' مقاطع':'قياس'),
+  meters:totalMeters===null?null:+totalMeters.toFixed(4),pixels:Math.round(ct.pixels+d.px),
+  angle:+d.angle.toFixed(2),dx:totalDx===null?null:+totalDx.toFixed(4),dy:totalDy===null?null:+totalDy.toFixed(4),
+  segments:segments,A:chain.length?{x:chain[0].A.x,y:chain[0].A.y}:{x:A.x,y:A.y},B:{x:B.x,y:B.y},
+  planName:planName,planMode:planMode,natW:natW,natH:natH,created:new Date().toISOString()});
+ save();renderMeasures();drawMeasure();
+ alert('انحفظ القياس وانحطت علامته على الرسم: '+(totalMeters===null?measureDist(ct.pixels+d.px):fmtMeters(totalMeters)))}
+function delMeasure(i){if(confirm('حذف هالقياس؟')){state.measurements.splice(i,1);save();renderMeasures();drawMeasure()}}
+function showMeasure(i){const m=state.measurements[i];if(!m||!m.A||!m.B)return alert('هالقياس القديم ما إلو نقاط على الرسم');
+ if(m.planName&&planName&&m.planName!==planName)return alert('هالقياس من مخطط ثاني: '+m.planName);
+ A={x:m.A.x,y:m.A.y};B={x:m.B.x,y:m.B.y};measureStep=2;chain=[];
+ if(planMode==='dxf')scale=1;
+ else if(m.meters&&m.pixels&&!m.segments)scale=m.meters/m.pixels;
+ go('measure');drawMeasure();$('stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function renderMeasures(){$('measureList').innerHTML=state.measurements.length?
+ '<h3>القياسات المحفوظة</h3>'+state.measurements.map((m,i)=>
+ `<div class="measureCard"><div><strong>${esc(m.name||'قياس')}</strong>${m.segments>1?' · '+m.segments+' مقاطع':''}<br><b>${m.meters!==null&&m.meters!==undefined?fmtMeters(m.meters):m.pixels+' px'}</b> · ${fmtAngle(m.angle||0)}°`+
+ (m.dx!==null&&m.dx!==undefined?`<br><span class="muted">زيادة X ${fmtMeters(Math.abs(m.dx))} · زيادة Y ${fmtMeters(Math.abs(m.dy))}</span>`:'')+
+ `</div><div><button class="secondary" onclick="showMeasure(${i})">عرض على المخطط</button> <button class="danger" onclick="delMeasure(${i})">حذف</button></div></div>`).join(''):
+ '<p class="muted">لسا ما في قياسات محفوظة.</p>'}
+
+/* قراءة المكتوب على المخطط */
+function writtenUnitFactor(){return{m:1,cm:.01,mm:.001}[$('writtenUnit').value]||.01}
+function interpretWritten(silent){let t=String($('writtenText').value||'').trim()
+  .replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/,/g,'.');
+ const box=$('writtenResult');writtenMeters=null;
+ if(!t){if(!silent)alert('اكتب الرقم أو الرمز متل ما هو مكتوب على المخطط');return null}
+ let m=t.match(/(\d+(?:\.\d+)?)\s*[ΦØøϕ]\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/i);
+ if(m){box.innerHTML=`<div class="ok">قرأتها تسليح: <b>${m[1]} قضيب</b> قطر <b>${m[2]} مم</b>، والتباعد <b>${m[3]} سم</b>. هاد مو بعد للمعايرة.</div>`;return null}
+ m=t.match(/L\s*=\s*(\d+(?:\.\d+)?)/i);
+ if(m){writtenMeters=parseFloat(m[1])*writtenUnitFactor();
+  box.innerHTML=`<div class="ok">قرأتها طول مكتوب <b dir="ltr">L=${m[1]}</b> = <b>${fmtMeters(writtenMeters)}</b>. كبس «قيس طرفي المكتوب وعاير» وقيس طرفي هالطول.</div>`;
+  return writtenMeters}
+ m=t.match(/^([A-Za-z]{1,4}\d+)?\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);
+ if(m){box.innerHTML=`<div class="ok">قرأتها مقطع ${m[1]?'العنصر <b dir="ltr">'+esc(m[1].toUpperCase())+'</b> ':''}<b>${m[2]}×${m[3]} سم</b> = ${(+m[2]/100).toFixed(2)}×${(+m[3]/100).toFixed(2)} م. هاد مقطع، مو بعد للمعايرة.</div>`;return null}
+ if(/^[A-Za-z]{1,4}\d+$/.test(t)){box.innerHTML=`<div class="ok">قرأتها رمز عنصر <b dir="ltr">${esc(t.toUpperCase())}</b>، بلا مقاس مكتوب معه.</div>`;return null}
+ m=t.match(/(\d+(?:\.\d+)?)\s*(mm|cm|m|مم|سم|م)?/i);
+ if(m){let f=writtenUnitFactor();const u=(m[2]||'').toLowerCase();
+  if(u==='mm'||u==='مم')f=.001;else if(u==='cm'||u==='سم')f=.01;else if(u==='m'||u==='م')f=1;
+  writtenMeters=parseFloat(m[1])*f;
+  box.innerHTML=`<div class="ok">قرأتها بعد مكتوب <b dir="ltr">${m[1]}</b> = <b>${fmtMeters(writtenMeters)}</b>. كبس «قيس طرفي المكتوب وعاير» وقيس طرفي هالبعد على المخطط.</div>`;
+  return writtenMeters}
+ box.innerHTML='<div class="err">ما قدرت فسّر المكتوب. جرّب 315 أو L=735 أو 34Φ10/20 أو KZ38 30/50.</div>';return null}
+function startWrittenCalibration(){const meters=interpretWritten(true);
+ if(!meters)return alert('هالمكتوب مو بعد أو طول للمعايرة. اكتب بعد متل 315 أو طول متل L=735');
+ $('known').value=String(meters/({m:1,cm:.01,mm:.001}[$('writtenUnit').value]||.01));
+ $('knownUnit').value=$('writtenUnit').value;
+ resetMeasure();writtenMeters=meters;autoCalibrate=true;setTool('calibrate');
+ $('measureStep').textContent='قيس طرفي البعد المكتوب '+$('writtenText').value.trim()+' = '+fmtMeters(meters)+'، وبس تثبت النقطة الثانية بتنعاير لحالها';
+ $('stage').scrollIntoView({behavior:'smooth',block:'center'})}
+function verifyWritten(d){const box=$('verifyBox');if(!box)return;
+ if(!writtenMeters||!d||measureStep!==2||d.meters===null){if(!writtenMeters)box.innerHTML='';return}
+ const diff=Math.abs(d.meters-writtenMeters)*1000;
+ if(diff<=2)box.innerHTML=`<div class="ok">✅ مطابق للمكتوب: المقاس ${fmtMeters(d.meters)} والمكتوب ${fmtMeters(writtenMeters)}، الفرق ${diff.toFixed(1)} مم.</div>`;
+ else if(diff<=10)box.innerHTML=`<div class="warn">قريب من المكتوب، الفرق ${diff.toFixed(1)} مم. كبّر وحرّك العلامة الدائرية على الطرف بالضبط.</div>`;
+ else box.innerHTML=`<div class="warn">المقاس ${fmtMeters(d.meters)} والمكتوب ${fmtMeters(writtenMeters)}، الفرق ${diff.toFixed(0)} مم. راجع طرفي البعد أو المعايرة.</div>`}
+function roomCalc(silent){const L=numVal('roomL'),W=numVal('roomW'),H=numVal('roomH');if(!L||!W){if(!silent)alert('اكتب الطول والعرض');return}$('roomOut').textContent=`المساحة ${(L*W).toFixed(2)} م² · المحيط ${(2*(L+W)).toFixed(2)} م · جدران ${(2*(L+W)*H).toFixed(2)} م²`}
+async function enableLevel(){try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+window.addEventListener('deviceorientation',e=>{const x=Math.max(-45,Math.min(45,e.gamma||0)),y=Math.max(-45,Math.min(45,e.beta||0));$('bubble').style.transform=`translate(calc(-50% + ${x*1.8}px),calc(-50% + ${y*1.8}px))`;$('levelOut').textContent=`يمين/يسار ${x.toFixed(1)}° · أمام/خلف ${y.toFixed(1)}°`})}
+
+const items=[
+['concrete','خرسانة','م³',v=>v.totalArea*.18],['cement','إسمنت','كيس',v=>v.concrete*7],['steel','حديد','كغ',v=>v.concrete*95],
+['block','بلوك','بلوكة',v=>v.wallArea*12.5],['sand','رمل','م³',v=>v.concrete*.45+v.wallArea*.03],['gravel','بحص','م³',v=>v.concrete*.8],
+['formwork','قالب خشب','م²',v=>v.totalArea],['tile','بلاط','م²',v=>v.tile],['paint','دهان','لتر',v=>v.wallArea*.4]];
+let currentQty={};
+function vals(){const area=numVal('sArea')||0,floors=numVal('sFloors')||1,wallArea=(numVal('sWallL')||0)*(numVal('sWallH')||0)*floors;const v={area,floors,totalArea:area*floors,wallArea,tile:numVal('sTile')||0};v.concrete=v.totalArea*.18;return v}
+function calcSupplies(force){if(force){state.quantities={};save()}const v=vals();items.forEach(([id,, ,fn])=>currentQty[id]=state.quantities[id]??+fn(v).toFixed(2));renderSupplies()}
+function symbol(){return{USD:'$',SYP:'ل.س',TRY:'₺'}[state.settings.currency]||'$'}
+function currencyName(){return{USD:'دولار $',SYP:'سوري ل.س',TRY:'تركي ₺'}[state.settings.currency]||''}
+function refreshChoices(){document.querySelectorAll('[data-cur]').forEach(b=>b.classList.toggle('active',b.dataset.cur===state.settings.currency));
+document.querySelectorAll('[data-work]').forEach(b=>b.classList.toggle('active',b.dataset.work===state.settings.workType));
+document.querySelectorAll('[data-labor]').forEach(b=>b.classList.toggle('active',b.dataset.labor===state.settings.laborMode));
+$('laborLabel').textContent=state.settings.laborMode==='perM2'?'أجرة المتر الواحد':'قيمة الأجرة المقطوعة'}
+function setCurrency(c){state.settings.currency=c;save();refreshChoices();renderTotals()}
+function setWork(w){state.settings.workType=w;save();refreshChoices();renderTotals()}
+function setLaborMode(m){state.settings.laborMode=m;save();refreshChoices();renderTotals()}
+function setLabor(v){state.settings.labor=parseNum(v);save();renderTotals()}
+function setQty(id,v){currentQty[id]=parseNum(v);state.quantities[id]=currentQty[id];save();renderTotals()}
+function setPrice(id,v){state.prices[id]=parseNum(v);save();renderTotals()}
+function renderSupplies(){$('supplyBody').innerHTML=items.map(([id,name,unit])=>{const q=currentQty[id]||0,p=state.prices[id]||'';return `<div class="itemCard"><div class="itemHead"><b>${name}</b><span class="pill">${unit}</span></div><div class="itemGrid"><div><label>الكمية</label><input type="text" inputmode="decimal" class="num" data-qty="${id}" value="${q}" oninput="setQty('${id}',this.value)"></div><div><label>سعر الوحدة</label><input type="text" inputmode="decimal" class="num" data-price="${id}" value="${p}" placeholder="اكتب السعر" oninput="setPrice('${id}',this.value)"></div></div><div class="lineTotal" id="tot-${id}"></div></div>`}).join('');renderTotals()}
+function renderTotals(){let mat=0,missing=0;items.forEach(([id])=>{const q=currentQty[id]||0,p=state.prices[id]||0;if(q>0&&!p)missing++;mat+=q*p;const el=$('tot-'+id);if(el)el.textContent=p?(q*p).toLocaleString('en-US',{maximumFractionDigits:2})+' '+symbol():'بلا سعر'});
+const labor=state.settings.laborMode==='perM2'?(state.settings.labor||0)*(numVal('sArea')||0)*(numVal('sFloors')||1):(state.settings.labor||0);
+$('supplyTotals').innerHTML=`<div>عملة الاتفاق: <b>${currencyName()}</b></div><div>نوع العمل: <b>${state.settings.workType}</b></div><div>مجموع المواد: <b>${mat.toLocaleString('en-US',{maximumFractionDigits:2})} ${symbol()}</b></div><div>أجرة العمل: <b>${labor.toLocaleString('en-US',{maximumFractionDigits:2})} ${symbol()}</b></div><div class="total">المجموع الكلي: ${(mat+labor).toLocaleString('en-US',{maximumFractionDigits:2})} ${symbol()}</div>`+(missing?`<div class="warn">تنبيه: في ${missing} بند بلا سعر، المجموع لسا مو نهائي.</div>`:'')}
+$('labor').value=state.settings.labor||0;refreshChoices();
+
+/* ===== الملفات المستلمة والاستيراد والتصدير ===== */
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtBytes(n){if(!n)return '0 بايت';if(n<1024)return n+' بايت';if(n<1048576)return (n/1024).toFixed(1)+' ك.ب';return (n/1048576).toFixed(2)+' م.ب'}
+function fileExt(name){const m=String(name||'').toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:''}
+function fileBase(name){return String(name||'مشروع مستلم').replace(/\.[^.]+$/,'')||'مشروع مستلم'}
+function readFileText(file){if(file.text)return file.text();return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsText(file)})}
+function addReceivedProject(name,area,floors,source){
+ if(state.projects.some(p=>p.name===name&&p.source===source))return false;
+ state.projects.push({name,area:area||0,floors:floors||1,source,created:new Date().toISOString()});return true}
+
+/* حفظ الملفات الأصلية على الجهاز */
+let memoryFiles=new Map(),receivedCache=[];
+function idbOpen(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));
+ const r=indexedDB.open('memar_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'id'});
+ r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbTx(mode,fn){const work=(async()=>{const db=await idbOpen();return new Promise((res,rej)=>{
+ const tx=db.transaction('files',mode),req=fn(tx.objectStore('files'));
+ req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);tx.oncomplete=()=>db.close()})})();
+ /* بعض معاينات الملفات بتعلّق قاعدة البيانات، فما منخلي الاستيراد يعلّق معها */
+ return Promise.race([work,new Promise((_,rej)=>setTimeout(()=>rej(new Error('idb timeout')),700))])}
+async function saveReceived(rec){memoryFiles.set(rec.id,rec);
+ state.received=[{id:rec.id,name:rec.name,type:rec.type,size:rec.size,kind:rec.kind,summary:rec.summary,area:rec.area,floors:rec.floors,created:rec.created},
+  ...state.received.filter(r=>r.id!==rec.id)];save();
+ try{await idbTx('readwrite',st=>st.put(rec))}catch(e){}}
+async function loadReceived(){let fromDb=[];try{fromDb=await idbTx('readonly',st=>st.getAll())||[]}catch(e){}
+ const merged=new Map();
+ state.received.forEach(r=>merged.set(r.id,{...r,blob:(memoryFiles.get(r.id)||{}).blob||null}));
+ fromDb.forEach(r=>merged.set(r.id,r));
+ memoryFiles.forEach(r=>merged.set(r.id,r));
+ receivedCache=[...merged.values()].sort((a,b)=>b.created-a.created);return receivedCache}
+async function getReceived(id){let r=memoryFiles.get(id);if(r)return r;
+ try{r=await idbTx('readonly',st=>st.get(id))}catch(e){}
+ return r||receivedCache.find(x=>x.id===id)}
+function kindIcon(k){return {'صورة مخطط':'🖼️','PDF':'📄','DWG':'⚠️','DXF':'📐','SVG':'📐','نسخة مِعمار':'🗂️','مشروع':'🏠','أسعار':'🧾'}[k]||'📁'}
+async function renderReceived(){const list=await loadReceived(),el=$('receivedList');if(!el)return;
+ el.innerHTML=list.length?list.map(r=>`<div class="fileCard"><h4>${kindIcon(r.kind)} ${esc(r.name)}</h4>
+ <p class="muted">${esc(r.kind)} · ${fmtBytes(r.size)} · ${new Date(r.created).toLocaleString('ar')}<br>${esc(r.summary||'')}</p>
+ <div class="actions"><button class="secondary" onclick="openReceived('${r.id}')">فتح ومعاينة</button>
+ <button class="secondary" onclick="openReceivedSupplies('${r.id}')">فتح بالمستلزمات</button>
+ <button class="secondary" onclick="downloadReceived('${r.id}')">تنزيل الأصلي</button>
+ <button class="secondary" onclick="shareReceived('${r.id}')">مشاركة</button>
+ <button class="danger" onclick="deleteReceived('${r.id}')">حذف</button></div></div>`).join('')
+ :'<p class="muted">لسا ما في ملفات مستلمة. استورد أول ملف من فوق.</p>'}
+async function openReceived(id){const r=await getReceived(id);if(!r||!r.blob)return alert('الملف الأصلي مو موجود على هالجهاز');
+ const url=URL.createObjectURL(r.blob),box=$('filePreview');
+ if(r.kind==='صورة مخطط'){const img=$('planImg');img.dataset.name=r.name||'';img.src=url;img.style.display='block';resetMeasure();
+  box.innerHTML=`<div class="ok">انفتحت الصورة بالمتر بالخيط. انقر البداية، اسحب، وانقر النقطة الثانية.</div><p><button class="primary" onclick="go('measure')">روح للقياس</button></p>`}
+ else if(r.kind==='PDF'){box.innerHTML=`<h4>${esc(r.name)}</h4><iframe src="${url}"></iframe><p class="muted">إذا المعاينة ما ظهرت بهالمتصفح، استعمل تنزيل الأصلي أو مشاركة.</p>`}
+ else if(r.kind==='DXF'){let t='';try{t=await readFileText(r.blob)}catch(e){}
+  const ok=t&&loadDXFPlan(r.name,t);
+  box.innerHTML=`<div class="ok">${ok?'انفتح مخطط DXF كرسم هندسي بالقياس، مع نصوصه ونقاط الالتقاط.':'ما انفتح الرسم.'}<br>${esc(r.summary||'')}</div><p><button class="primary" onclick="go('measure')">روح للقياس</button></p>`}
+ else if(r.kind==='DWG'){box.innerHTML=`<div class="warn">⚠️ هاد ملف DWG محفوظ، بس ما بينقرأ بالمتصفح. اطلب من المهندس نفس المخطط بصيغة <b>DXF</b> للقياس والحساب، أو <b>PDF</b> للعرض.</div>`}
+ else{let t='';try{t=(await readFileText(r.blob)).slice(0,4000)}catch(e){}
+  box.innerHTML=`<h4>${esc(r.name)}</h4><div class="ok">${esc(r.summary||'')}</div>${t?`<pre>${esc(t)}</pre>`:''}`}
+ box.scrollIntoView({behavior:'smooth',block:'start'})}
+async function openReceivedSupplies(id){const r=await getReceived(id);
+ if(r&&r.area){$('sArea').value=r.area;$('sTile').value=r.area;$('sFloors').value=r.floors||1;calcSupplies(true)}
+ go('supplies')}
+async function downloadReceived(id){const r=await getReceived(id);if(!r||!r.blob)return alert('الملف الأصلي مو موجود');
+ showExport({filename:r.name,content:r.blob,mime:r.type||'application/octet-stream',target:'exportOut'});
+ $('exportOut').scrollIntoView({behavior:'smooth'})}
+async function shareReceived(id){await downloadReceived(id);await shareLastExport()}
+async function deleteReceived(id){if(!confirm('حذف الملف المستلم من الجهاز؟'))return;
+ memoryFiles.delete(id);try{await idbTx('readwrite',st=>st.delete(id))}catch(e){}
+ state.received=state.received.filter(r=>r.id!==id);save();renderReceived()}
+
+/* قراءة DXF كرسم هندسي: خطوط ونصوص ونقاط التقاط */
+function cleanDXFText(t){return String(t||'').replace(/%%c/gi,'Φ').replace(/%%d/gi,'°')
+ .replace(/\\P/g,' ').replace(/\\[A-Za-z][^;]*;/g,'').replace(/[{}]/g,'').replace(/\\~/g,' ').trim()}
+function parseDXF(text){const L=text.replace(/^\uFEFF/,'').split(/\r?\n/).map(x=>x.trim());
+ let insunits=0;for(let i=0;i<L.length-3;i++)if(L[i]==='$INSUNITS'){for(let j=i+1;j<i+6;j++)if(L[j]==='70')insunits=+L[j+1]}
+ const ents=[];let cur=null;
+ for(let i=0;i<L.length-1;i+=2){const code=L[i],val=L[i+1];
+  if(code==='0'){if(cur)ents.push(cur);cur={type:val,codes:{}};continue}
+  if(cur){(cur.codes[code]=cur.codes[code]||[]).push(val)}}
+ if(cur)ents.push(cur);
+ const counts={},lengths=[],texts=[],lines=[],polys=[],circles=[],textItems=[],dims=[],snapRaw=[];
+ let minX=1e18,minY=1e18,maxX=-1e18,maxY=-1e18,hasBox=false,activePoly=null;
+ const pt=(x,y)=>{if(isFinite(x)&&isFinite(y)){hasBox=true;minX=Math.min(minX,x);minY=Math.min(minY,y);maxX=Math.max(maxX,x);maxY=Math.max(maxY,y)}};
+ const snap=(x,y)=>{if(isFinite(x)&&isFinite(y))snapRaw.push({x:x,y:y})};
+ const colorOf=c=>{const tc=+(c['420']||[])[0];
+  if(tc)return '#'+tc.toString(16).padStart(6,'0');
+  return{1:'#f87171',2:'#facc15',3:'#4ade80',4:'#22d3ee',5:'#60a5fa',6:'#f472b6',7:'#ffffff',8:'#9ca3af',9:'#d1d5db'}[+(c['62']||[])[0]]||'#e5e7eb'};
+ ents.forEach(en=>{counts[en.type]=(counts[en.type]||0)+1;const c=en.codes,color=colorOf(c);
+  const nums=k=>(c[k]||[]).map(Number),one=k=>nums(k)[0];
+  if(en.type==='LINE'){const x1=one('10'),y1=one('20'),x2=one('11'),y2=one('21');
+   pt(x1,y1);pt(x2,y2);snap(x1,y1);snap(x2,y2);
+   if([x1,y1,x2,y2].every(isFinite)){lines.push({x1:x1,y1:y1,x2:x2,y2:y2,color:color});lengths.push(Math.hypot(x2-x1,y2-y1))}}
+  else if(en.type==='LWPOLYLINE'){const xs=nums('10'),ys=nums('20'),pts=xs.map((x,i)=>({x:x,y:ys[i]}));
+   let len=0;pts.forEach((p,i)=>{pt(p.x,p.y);snap(p.x,p.y);if(i)len+=Math.hypot(p.x-pts[i-1].x,p.y-pts[i-1].y)});
+   const closed=!!(+((c['70']||[])[0]||0)&1);
+   if(closed&&pts.length>2)len+=Math.hypot(pts[0].x-pts[pts.length-1].x,pts[0].y-pts[pts.length-1].y);
+   if(pts.length>1)polys.push({pts:pts,closed:closed,color:color});if(len)lengths.push(len)}
+  else if(en.type==='POLYLINE'){activePoly={pts:[],closed:!!(+((c['70']||[])[0]||0)&1),color:color};polys.push(activePoly)}
+  else if(en.type==='VERTEX'&&activePoly){const x=one('10'),y=one('20');
+   if(isFinite(x)&&isFinite(y)){activePoly.pts.push({x:x,y:y});pt(x,y);snap(x,y)}}
+  else if(en.type==='SEQEND'){if(activePoly){let len=0;const pts=activePoly.pts;
+    pts.forEach((p,i)=>{if(i)len+=Math.hypot(p.x-pts[i-1].x,p.y-pts[i-1].y)});
+    if(activePoly.closed&&pts.length>2)len+=Math.hypot(pts[0].x-pts[pts.length-1].x,pts[0].y-pts[pts.length-1].y);
+    if(len)lengths.push(len)}activePoly=null}
+  else if(en.type==='CIRCLE'||en.type==='ARC'){const x=one('10'),y=one('20'),r=one('40');
+   pt(x-r,y-r);pt(x+r,y+r);snap(x,y);
+   if([x,y,r].every(isFinite)&&r>0){if(en.type==='CIRCLE'){circles.push({x:x,y:y,r:r,color:color});lengths.push(2*Math.PI*r)}
+    else{const a1=(one('50')||0)*Math.PI/180,a2=(one('51')||360)*Math.PI/180,pts=[];
+     for(let i=0;i<=36;i++){const a=a1+(a2-a1)*i/36;pts.push({x:x+Math.cos(a)*r,y:y+Math.sin(a)*r})}
+     polys.push({pts:pts,closed:false,color:color});lengths.push(Math.abs(a2-a1)*r)}}}
+  else if(en.type==='POINT'){const x=one('10'),y=one('20');pt(x,y);snap(x,y)}
+  else if(en.type==='TEXT'||en.type==='MTEXT'){const t=cleanDXFText((c['1']||[]).join(' '));
+   const x=one('10'),y=one('20');
+   if(t){texts.push(t);textItems.push({text:t,x:x,y:y,h:one('40')||0,rot:one('50')||0,color:color});pt(x,y);snap(x,y)}}
+  else if(en.type==='DIMENSION'){const x1=one('13'),y1=one('23'),x2=one('14'),y2=one('24');
+   const tx=one('11'),ty=one('21'),t=cleanDXFText((c['1']||[]).join(' '));
+   pt(x1,y1);pt(x2,y2);snap(x1,y1);snap(x2,y2);
+   if([x1,y1,x2,y2].every(isFinite))dims.push({x1:x1,y1:y1,x2:x2,y2:y2,tx:tx,ty:ty,text:t,color:color})}
+  else{nums('10').forEach((x,i)=>pt(x,nums('20')[i]))}});
+ const rawW=hasBox?maxX-minX:0,rawH=hasBox?maxY-minY:0;
+ const factors={1:.0254,2:.3048,4:.001,5:.01,6:1};
+ const factor=factors[insunits]||(Math.max(rawW,rawH)>1000?.001:1);
+ const width=rawW*factor,height=rawH*factor,area=width*height;
+ lengths.sort((a,b)=>b-a);
+ return{counts,lengths:lengths.map(x=>x*factor),texts,textItems,lines,polys,circles,dims,snapRaw,
+  minX:minX,minY:minY,maxX:maxX,maxY:maxY,rawW:rawW,rawH:rawH,insunits:insunits,
+  width:width,height:height,area:area,factor:factor,
+  assumed:insunits?'':'، والوحدة مفترضة من حجم المخطط، راجعها قبل الاعتماد'}}
+function loadDXFPlan(name,text){const d=parseDXF(text);
+ if(!d.rawW||!d.rawH){alert('ما لقيت رسم هندسي واضح بهالملف DXF');return false}
+ const unit=$('dxfUnit')?$('dxfUnit').value:'auto';
+ const f=unit==='auto'?d.factor:({m:1,cm:.01,mm:.001}[unit]||d.factor);
+ planMode='dxf';planName=name||'مخطط DXF';dxfRawText=text;dxfData={...d,factorUsed:f};
+ natW=Math.max(.001,d.rawW*f);natH=Math.max(.001,d.rawH*f);scale=1;planPixels=null;
+ const X=x=>(x-d.minX)*f,Y=y=>(d.maxY-y)*f;
+ dxfData.snapPlan=d.snapRaw.map(p=>({x:X(p.x),y:Y(p.y)}));
+ $('planImg').style.display='none';$('dxfSvg').style.display='block';
+ let out='';
+ d.lines.forEach(l=>{out+=`<line x1="${X(l.x1)}" y1="${Y(l.y1)}" x2="${X(l.x2)}" y2="${Y(l.y2)}" stroke="${l.color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`});
+ d.polys.forEach(p=>{if(p.pts.length<2)return;
+  out+=`<path d="M${p.pts.map(q=>X(q.x)+' '+Y(q.y)).join(' L')}${p.closed?' Z':''}" fill="none" stroke="${p.color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`});
+ d.circles.forEach(c=>{out+=`<circle cx="${X(c.x)}" cy="${Y(c.y)}" r="${c.r*f}" fill="none" stroke="${c.color}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`});
+ d.dims.forEach(dm=>{const len=Math.hypot(dm.x2-dm.x1,dm.y2-dm.y1)*f;
+  const label=dm.text&&dm.text!=='<>'?dm.text:len.toFixed(4);
+  out+=`<line x1="${X(dm.x1)}" y1="${Y(dm.y1)}" x2="${X(dm.x2)}" y2="${Y(dm.y2)}" stroke="${dm.color}" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`+
+   `<text x="${X(isFinite(dm.tx)?dm.tx:(dm.x1+dm.x2)/2)}" y="${Y(isFinite(dm.ty)?dm.ty:(dm.y1+dm.y2)/2)}" fill="${dm.color}" font-size="${Math.max(natW,natH)/55}" text-anchor="middle">${esc(label)}</text>`});
+ d.textItems.forEach(t=>{if(!isFinite(t.x)||!isFinite(t.y))return;
+  const fs=t.h?t.h*f:Math.max(natW,natH)/70;
+  out+=`<text x="${X(t.x)}" y="${Y(t.y)}" fill="${t.color}" font-size="${fs}" font-family="Arial" transform="rotate(${-(t.rot||0)} ${X(t.x)} ${Y(t.y)})">${esc(t.text)}</text>`});
+ $('dxfLayer').innerHTML=out;
+ const unique=[...new Set(d.texts)].slice(0,40);dxfData.textList=unique;
+ $('dxfTexts').innerHTML=unique.length?'<b style="width:100%">نصوص مكتوبة بالمخطط، كبس أي نص لتفسيره:</b>'+
+  unique.map((t,i)=>`<button class="textChip" onclick="useWrittenText(${i})">${esc(t)}</button>`).join(''):'';
+ const unitNameDXF=f===.01?'السنتيمتر':f===.001?'الميليمتر':f===1?'المتر':'وحدة الملف';
+ $('planInfo').textContent=`مخطط DXF: ${planName} · انفتح كرسم هندسي ${natW.toFixed(2)}×${natH.toFixed(2)} م · الوحدة ${unitNameDXF}`+
+  (d.insunits?' مكتوبة بالملف':' مفترضة، راجعها من خيار وحدة DXF')+
+  ` · ${dxfData.snapPlan.length} نقطة التقاط · ${d.texts.length} نص مكتوب`;
+ resetMeasure();fitPlan();return true}
+function setDXFUnit(){if(planMode==='dxf'&&dxfRawText)loadDXFPlan(planName,dxfRawText)}
+function useWrittenText(i){if(!dxfData||!dxfData.textList)return;
+ $('writtenText').value=dxfData.textList[i]||'';
+ $('writtenUnit').value=dxfData.factorUsed===.001?'mm':dxfData.factorUsed===1?'m':'cm';
+ interpretWritten()}
+
+/* قراءة أسعار CSV/TXT */
+function parsePricesText(text){const aliases={concrete:['خرسانة','concrete'],cement:['إسمنت','اسمنت','cement'],
+ steel:['حديد','steel'],block:['بلوك','block'],sand:['رمل','sand'],gravel:['بحص','gravel'],
+ formwork:['قالب','formwork','خشب'],tile:['بلاط','tile'],paint:['دهان','paint']};
+ let found=0;
+ if(/دولار|USD|\$/i.test(text))state.settings.currency='USD';
+ else if(/تركي|TRY|₺/i.test(text))state.settings.currency='TRY';
+ else if(/سوري|SYP|ل\.س/i.test(text))state.settings.currency='SYP';
+ text.split(/\r?\n/).forEach(line=>{const low=line.toLowerCase();
+  const id=Object.keys(aliases).find(k=>aliases[k].some(a=>low.includes(a)));if(!id)return;
+  const cells=line.split(/[;\t]/).length>1?line.split(/[;\t]/):line.split(',');
+  const nums=cells.map(c=>parseNum(c)).filter(n=>n>0);if(!nums.length)return;
+  if(nums.length>=2){state.quantities[id]=nums[0];currentQty[id]=nums[0];state.prices[id]=nums[nums.length-1]}
+  else state.prices[id]=nums[0];
+  found++});
+ return found}
+
+/* استيراد نص بأي صيغة معروفة */
+function parseImportText(name,text){const t=String(text||'').replace(/^\uFEFF/,'').trim(),base=fileBase(name);
+ if(!t)throw new Error('الملف فاضي');
+ try{const o=JSON.parse(t);
+  if(Array.isArray(o)){let n=0;o.forEach(p=>{if(p&&p.name){addReceivedProject(p.name,parseNum(p.area),parseNum(p.floors)||1,'مشروع JSON');n++}});
+   return{kind:'مشروع',summary:`انستورد ${n} مشروع من قائمة JSON`,area:0,floors:1}}
+  if(o&&(o.projects||o.measurements||o.prices||o.settings||o.quantities)){
+   let np=0,nm=0;(o.projects||[]).forEach(p=>{if(p&&p.name&&addReceivedProject(p.name,parseNum(p.area),parseNum(p.floors)||1,p.source||'نسخة مِعمار'))np++});
+   (o.measurements||[]).forEach(m=>{state.measurements.push(m);nm++});
+   if(o.prices)Object.assign(state.prices,o.prices);
+   if(o.quantities)Object.assign(state.quantities,o.quantities);
+   if(o.settings)Object.assign(state.settings,o.settings);
+   $('labor').value=state.settings.labor||0;refreshChoices();
+   return{kind:'نسخة مِعمار',summary:`انستوردت النسخة: ${np} مشروع جديد، ${nm} قياس، والأسعار والعملة ونوع العمل والأجرة`,area:0,floors:1}}
+  if(o&&o.name){addReceivedProject(o.name,parseNum(o.area),parseNum(o.floors)||1,'مشروع JSON');
+   if(o.prices)Object.assign(state.prices,o.prices);if(o.settings)Object.assign(state.settings,o.settings);
+   return{kind:'مشروع',summary:`انستورد مشروع: ${o.name}، مساحة ${parseNum(o.area)||'-'} م²، طوابق ${parseNum(o.floors)||1}`,area:parseNum(o.area),floors:parseNum(o.floors)||1}}
+ }catch(e){if(e.message&&e.message.includes('فاضي'))throw e}
+ if(/SECTION|ENTITIES|LWPOLYLINE/i.test(t)&&/\n\s*0\s*\n/.test('\n'+t)){const d=parseDXF(t);
+  const area=(d.area>=5&&d.area<=100000)?+d.area.toFixed(2):0;
+  addReceivedProject(base,area,1,'مخطط DXF');
+  if(d.lengths[0])state.measurements.push({name:'DXF أطول عنصر: '+base,meters:+d.lengths[0].toFixed(3),pixels:0,angle:0,created:new Date().toISOString()});
+  const kinds=Object.entries(d.counts).filter(([k])=>['LINE','LWPOLYLINE','POLYLINE','CIRCLE','ARC','TEXT','MTEXT'].includes(k)).map(([k,v])=>k+' '+v).join('، ');
+  return{kind:'DXF',area,floors:1,summary:`مخطط DXF: ${kinds||'عناصر مقروءة'}، الأبعاد الخارجية ${d.width.toFixed(2)}×${d.height.toFixed(2)} م، مساحة الإطار ${d.area.toFixed(2)} م²${d.assumed}، أطول عنصر/محيط ${d.lengths[0]?d.lengths[0].toFixed(2)+' م':'-'}${d.texts.length?'، نصوص: '+d.texts.slice(0,5).join(' / '):''}`}}
+ if(/<svg[\s>]/i.test(t)){const vb=t.match(/viewBox=["']([\d.\s-]+)["']/i);
+  const counts=['path','line','rect','circle','text'].map(k=>k+' '+(t.match(new RegExp('<'+k+'[\\s>]','gi'))||[]).length).join('، ');
+  addReceivedProject(base,0,1,'مخطط SVG');
+  return{kind:'SVG',area:0,floors:1,summary:`مخطط SVG: ${counts}${vb?'، viewBox '+vb[1]:''}`}}
+ const priced=parsePricesText(t);
+ if(priced)return{kind:'أسعار',area:0,floors:1,summary:`انستوردت أسعار/كميات ${priced} بند، والعملة ${currencyName()}`}
+ addReceivedProject(base,0,1,'ملف نصي');
+ return{kind:'ملف نصي',area:0,floors:1,summary:'انحفظ كنص ومشروع مستلم: '+t.slice(0,120)}}
+
+function imageSize(file){return new Promise(res=>{const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>res(img.naturalWidth+'×'+img.naturalHeight);img.onerror=()=>res('');img.src=url})}
+async function processFile(file){const ext=fileExt(file.name),base=fileBase(file.name);
+ let kind='ملف',summary='',area=0,floors=1;
+ try{
+  if(ext==='svg'||file.type==='image/svg+xml'){const r=parseImportText(file.name,await readFileText(file));
+   kind=r.kind;summary=r.summary+'، وانفتح كمان بصورة القياس';area=r.area||0;floors=r.floors||1;
+   const img=$('planImg');img.dataset.name=file.name||'';img.src=URL.createObjectURL(file);img.style.display='block';resetMeasure()}
+  else if((file.type&&file.type.startsWith('image/'))||['jpg','jpeg','png','webp','gif','bmp'].includes(ext)){
+   kind='صورة مخطط';const dims=await imageSize(file);
+   summary=`صورة مخطط ${dims}، بتنفتح بالمتر بالخيط: نقرة، سحب، نقرة ثانية`;
+   const img=$('planImg');img.dataset.name=file.name||'';img.src=URL.createObjectURL(file);img.style.display='block';resetMeasure();
+   addReceivedProject(base,0,1,kind)}
+  else if(ext==='pdf'||file.type==='application/pdf'){kind='PDF';
+   summary='ملف PDF محفوظ للعرض والمشاركة، وللقياس الدقيق اطلب صورة أو DXF';
+   addReceivedProject(base,0,1,kind)}
+  else if(ext==='dwg'){kind='DWG';
+   summary='⚠️ محفوظ، بس DWG ما بينقرأ بالمتصفح. اطلب من المهندس DXF أو PDF';
+   addReceivedProject(base,0,1,kind)}
+  else if(['json','dxf','svg','csv','txt','xml'].includes(ext)||(file.type&&(file.type.startsWith('text/')||file.type.includes('json')||file.type.includes('svg')))){
+   const txt=await readFileText(file),r=parseImportText(file.name,txt);
+   kind=r.kind;summary=r.summary;area=r.area||0;floors=r.floors||1;
+   if(kind==='DXF'&&loadDXFPlan(file.name,txt))summary+='، وانفتح كرسم هندسي بالقياس'}
+  else{kind='ملف غير معروف';summary='انحفظ الملف الأصلي، بس صيغته ما انقرأت. تقدر تنزّله أو تشاركه'}
+ }catch(e){kind='خطأ';summary='ما اكتملت قراءة الملف: '+e.message}
+ const rec={id:Date.now()+'-'+Math.random().toString(36).slice(2,9),name:file.name||'ملف مستلم',
+  type:file.type||'',size:file.size||0,kind,summary,area,floors,created:Date.now(),blob:file};
+ await saveReceived(rec);return rec}
+async function handleFiles(files){const list=[...files];if(!list.length)return[];
+ $('importOut').innerHTML='<div class="warn">عم يستورد '+list.length+' ملف...</div>';
+ const results=[];for(const f of list)results.push(await processFile(f));
+ save();renderProjects();renderMeasures();refreshChoices();calcSupplies(false);await renderReceived();
+ $('importOut').innerHTML=results.map(r=>`<div class="${r.kind==='خطأ'?'err':'ok'}">${kindIcon(r.kind)} <b>${esc(r.name)}</b><br>${esc(r.summary)}</div>`).join('')
+  +`<div class="actions"><button class="primary" onclick="go('projects')">فتح المشاريع</button><button class="secondary" onclick="go('measure')">فتح القياس</button><button class="secondary" onclick="go('supplies')">فتح المستلزمات والأسعار</button></div>`;
+ return results}
+async function doImport(){const t=$('importText').value.trim();
+ if(!t)return alert('الصق المحتوى أول، أو اختر ملف من فوق');
+ await handleFiles([new File([t],'محتوى-ملصق.txt',{type:'text/plain'})])}
+async function pasteClipboard(){try{const t=await navigator.clipboard.readText();
+  if(!t)return alert('الحافظة فاضية');$('importText').value=t;await doImport()}
+ catch(e){alert('المتصفح ما سمح باللصق المباشر. الصق يدوياً بالمربع الكبير وبعدين اضغط استيراد النص الملصق')}}
+$('importFile').onchange=async e=>{await handleFiles(e.target.files);e.target.value=''};
+$('dropZone').onclick=()=>$('importFile').click();
+['dragover','dragenter'].forEach(ev=>$('dropZone').addEventListener(ev,e=>{e.preventDefault();$('dropZone').classList.add('over')}));
+['dragleave','drop'].forEach(ev=>$('dropZone').addEventListener(ev,e=>{e.preventDefault();$('dropZone').classList.remove('over')}));
+$('dropZone').addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+document.addEventListener('paste',e=>{if($('import').classList.contains('active')&&e.clipboardData&&e.clipboardData.files.length)handleFiles(e.clipboardData.files)});
+
+/* التصدير مع بدائل واضحة */
+let lastExport=null;
+function stamp(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function showExport(o){const target=$(o.target||'exportOut')||$('exportOut');
+ const blob=o.content instanceof Blob?o.content:new Blob([o.content],{type:o.mime||'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ lastExport={filename:o.filename,blob,url,mime:o.mime||blob.type,text:typeof o.content==='string'?o.content:null};
+ target.innerHTML=`<div class="exportBox"><b>📤 جاهز: ${esc(o.filename)}</b>
+ <div class="actions"><a class="btnLink" href="${url}" download="${esc(o.filename)}">⬇ تنزيل الملف</a>
+ <button class="secondary" onclick="shareLastExport()">مشاركة</button>
+ <button class="secondary" onclick="copyLastExport()">نسخ المحتوى</button></div>
+ <div class="exportStatus muted">إذا التنزيل ما اشتغل من المعاينة، جرّب مشاركة أو نسخ المحتوى.</div>
+ ${lastExport.text!==null?`<textarea class="exportText" readonly>${esc(lastExport.text)}</textarea>`:'<p class="muted">هاد ملف أصلي، بينزّل أو بينشارك متل ما هو.</p>'}
+ </div>`;return lastExport}
+function exportStatus(msg){document.querySelectorAll('.exportStatus').forEach(el=>el.textContent=msg)}
+async function copyLastExport(){if(!lastExport||lastExport.text===null){exportStatus('هاد ملف أصلي ما بيننسخ كنص، استعمل تنزيل أو مشاركة');return false}
+ try{await navigator.clipboard.writeText(lastExport.text);exportStatus('✅ اننسخ المحتوى، الصقه وين ما بدك');return true}
+ catch(e){const ta=document.querySelector('.exportText');
+  if(ta){ta.focus();ta.select();try{document.execCommand('copy');exportStatus('✅ اننسخ المحتوى');return true}catch(err){}}
+  exportStatus('اضغط مطولاً على المربع واختر نسخ الكل');return false}}
+async function shareLastExport(){if(!lastExport)return;
+ const file=new File([lastExport.blob],lastExport.filename,{type:lastExport.mime||'application/octet-stream'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:lastExport.filename});exportStatus('✅ انفتحت المشاركة');return}}
+ catch(e){if(e.name==='AbortError')return}
+ try{if(navigator.share&&lastExport.text!==null){await navigator.share({title:lastExport.filename,text:lastExport.text});exportStatus('✅ انفتحت المشاركة');return}}
+ catch(e){if(e.name==='AbortError')return}
+ const ok=await copyLastExport();
+ if(!ok)exportStatus('المشاركة مو متاحة هون، استعمل زر تنزيل الملف الأخضر')}
+function backupObject(){return{app:'memar',version:'1.5.4',exportedAt:new Date().toISOString(),...state,received:receivedCache.map(({blob,...r})=>r)}}
+function exportBackup(target){showExport({filename:'memar-backup-'+stamp()+'.json',mime:'application/json;charset=utf-8',
+ content:JSON.stringify(backupObject(),null,2),target:target||'exportOut'})}
+async function copyBackup(target){exportBackup(target);await copyLastExport()}
+function exportProject(i,target){const p=state.projects[i];if(!p)return;
+ showExport({filename:'memar-project-'+stamp()+'.json',mime:'application/json;charset=utf-8',
+ content:JSON.stringify({...p,prices:state.prices,settings:state.settings},null,2),target:target||'exportOut'})}
+function estimateData(){const rows=items.map(([id,name,unit])=>{const q=currentQty[id]||0,p=state.prices[id]||0;
+  return{id,name,unit,q,p,total:q*p}});
+ const mat=rows.reduce((s,r)=>s+r.total,0),missing=rows.filter(r=>r.q>0&&!r.p).length;
+ const labor=state.settings.laborMode==='perM2'?(state.settings.labor||0)*(numVal('sArea')||0)*(numVal('sFloors')||1):(state.settings.labor||0);
+ return{rows,mat,labor,missing,total:mat+labor}}
+function money(n){return n.toLocaleString('en-US',{maximumFractionDigits:2})}
+function makeEstimateCSV(){const e=estimateData();
+ const lines=[['مِعمار عبيدا الحلبي - كشف المستلزمات'],['التاريخ',new Date().toLocaleString('ar')],
+ ['عملة الاتفاق',currencyName()],['نوع العمل',state.settings.workType],
+ ['مساحة الأرضية م²',numVal('sArea')],['عدد الطوابق',numVal('sFloors')],[],
+ ['البند','الكمية','الوحدة','سعر الوحدة','المجموع']];
+ e.rows.forEach(r=>lines.push([r.name,r.q,r.unit,r.p||'',r.total]));
+ lines.push([],['مجموع المواد','','','',e.mat],['أجرة العمل','','','',e.labor],['المجموع الكلي','','','',e.total]);
+ if(e.missing)lines.push(['تنبيه',e.missing+' بند بلا سعر']);
+ return '\uFEFF'+lines.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+function exportEstimate(target){showExport({filename:'memar-estimate-'+stamp()+'.csv',mime:'text/csv;charset=utf-8',content:makeEstimateCSV(),target:target||'exportOut'})}
+function makeSummary(){const e=estimateData();
+ return ['🧱 مِعمار عبيدا الحلبي','كشف المستلزمات والأسعار',
+ 'عملة الاتفاق: '+currencyName(),'نوع العمل: '+state.settings.workType,
+ 'المساحة: '+(numVal('sArea')||0)+' م² · الطوابق: '+(numVal('sFloors')||1),'',
+ ...e.rows.map(r=>`• ${r.name}: ${r.q} ${r.unit} × ${r.p?money(r.p):'بلا سعر'} = ${money(r.total)} ${symbol()}`),'',
+ 'مجموع المواد: '+money(e.mat)+' '+symbol(),'أجرة العمل: '+money(e.labor)+' '+symbol(),
+ 'المجموع الكلي: '+money(e.total)+' '+symbol(),
+ ...(e.missing?['⚠️ في '+e.missing+' بند بلا سعر، المجموع مو نهائي']:[])].join('\n')}
+function exportSummary(target){showExport({filename:'memar-summary-'+stamp()+'.txt',mime:'text/plain;charset=utf-8',content:makeSummary(),target:target||'exportOut'})}
+function makeMeasurementsCSV(){const lines=[['القياس','المتر','النقاط','الزاوية','التاريخ']];
+ state.measurements.forEach(m=>lines.push([m.name,m.meters??'',m.pixels??'',m.angle??'',m.created||'']));
+ return '\uFEFF'+lines.map(r=>r.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n')}
+function exportMeasurements(target){showExport({filename:'memar-measurements-'+stamp()+'.csv',mime:'text/csv;charset=utf-8',content:makeMeasurementsCSV(),target:target||'exportOut'})}
+function makeDXF(){const out=['0','SECTION','2','ENTITIES'];let y=0;
+ const line=(x1,y1,x2,y2)=>out.push('0','LINE','8','MEMAR','10',x1,'20',y1,'30','0','11',x2,'21',y2,'31','0');
+ const L=numVal('roomL'),W=numVal('roomW');
+ if(L&&W){line(0,0,L,0);line(L,0,L,W);line(L,W,0,W);line(0,W,0,0);y=W+2}
+ state.measurements.forEach(m=>{const len=m.meters||0;if(len){line(0,y,len,y);y+=2}});
+ out.push('0','ENDSEC','0','EOF');return out.join('\n')}
+function exportDXF(target){showExport({filename:'memar-plan-'+stamp()+'.dxf',mime:'application/dxf;charset=utf-8',content:makeDXF(),target:target||'exportOut'})}
+function makeReport(){const e=estimateData();
+ const rows=e.rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.q}</td><td>${esc(r.unit)}</td><td>${r.p?money(r.p):'بلا سعر'}</td><td>${money(r.total)}</td></tr>`).join('');
+ const ms=state.measurements.map(m=>`<li>${esc(m.name)}: ${m.meters??m.pixels+' نقطة'} ${m.meters?'م':''} · ${m.angle}°</li>`).join('');
+ return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير مِعمار</title>
+<style>body{font-family:Tahoma,Arial;margin:24px;color:#172033}h1{color:#0f172a}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:9px;text-align:right}th{background:#0f172a;color:#f3c94b}.total{font-size:22px;font-weight:bold}button{padding:12px 20px;font-weight:bold}@media print{button{display:none}}</style></head>
+<body><h1>مِعمار عبيدا الحلبي</h1><p>تقرير المستلزمات والأسعار · ${new Date().toLocaleString('ar')}<br>
+عملة الاتفاق: <b>${currencyName()}</b> · نوع العمل: <b>${esc(state.settings.workType)}</b><br>
+المساحة: ${numVal('sArea')||0} م² · الطوابق: ${numVal('sFloors')||1}</p>
+<table><tr><th>البند</th><th>الكمية</th><th>الوحدة</th><th>سعر الوحدة</th><th>المجموع</th></tr>${rows}</table>
+<p>مجموع المواد: <b>${money(e.mat)} ${symbol()}</b><br>أجرة العمل: <b>${money(e.labor)} ${symbol()}</b></p>
+<p class="total">المجموع الكلي: ${money(e.total)} ${symbol()}</p>
+${e.missing?`<p>⚠️ في ${e.missing} بند بلا سعر، المجموع مو نهائي.</p>`:''}
+${ms?`<h2>القياسات</h2><ul>${ms}</ul>`:''}
+<button onclick="window.print()">طباعة / حفظ PDF</button></body></html>`}
+function exportReport(target){showExport({filename:'memar-report-'+stamp()+'.html',mime:'text/html;charset=utf-8',content:makeReport(),target:target||'exportOut'})}
+
+renderProjects();renderMeasures();calcSupplies();renderReceived();setTimeout(fitPlan,100);
+</script></body></html>
