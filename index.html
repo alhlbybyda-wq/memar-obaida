@@ -113,9 +113,9 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>مِعمار</h1><div class="sub">عبيدا الحلبي · MI'MAR</div></div><div class="ver">1.5.4</div></div></header>
+<header><div class="brand"><div class="logo">م</div><div><h1>مِعمار</h1><div class="sub">عبيدا الحلبي · MI'MAR</div></div><div class="ver">1.5.6🧪</div></div></header>
 <nav id="nav">
-<button data-page="home" class="active">البداية</button><button data-page="projects">مشاريعي</button><button data-page="measure">القياس والميزان</button><button data-page="supplies">المستلزمات والأسعار</button><button data-page="import">الملفات والتصدير</button><button data-page="settings">الإعدادات</button><button data-page="about">عن مِعمار</button>
+<button data-page="home" class="active">البداية</button><button data-page="projects">مشاريعي</button><button data-page="measure">القياس والميزان</button><button data-page="supplies">المستلزمات والأسعار</button><button data-page="sycode">الكود السوري 🧪</button><button data-page="import">الملفات والتصدير</button><button data-page="settings">الإعدادات</button><button data-page="about">عن مِعمار</button>
 </nav>
 <main>
 <section id="home" class="page active">
@@ -126,6 +126,7 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 <div class="card"><div class="big">📐</div><h3>قياس جديد</h3><p class="muted">اسحب النقطة مثل الخيط، والزاوية والمسافة بيتحركوا معك مباشرة.</p><button class="secondary" onclick="go('measure')">افتح القياس</button></div>
 <div class="card"><div class="big">📥</div><h3>الملفات المستلمة والتصدير</h3><p class="muted">مشاريع المهندسين: DXF وPDF وصورة مخطط ونسخة مِعمار وأسعار CSV، مع تصدير ومشاركة.</p><button class="secondary" onclick="go('import')">افتح الملفات</button></div>
 <div class="card"><div class="big">🧱</div><h3>المستلزمات والأسعار</h3><p class="muted">كميات تقديرية قابلة للتعديل، وسعر لكل نوع لحاله.</p><button class="secondary" onclick="go('supplies')">احسب وسعّر</button></div>
+<div class="card"><div class="big">🇸🇾</div><h3>الكود السوري تجريبي</h3><p class="muted">فحص أولي وتنبيهات مراجعة، مطفي بالأساس وما بيغير إعداداتك ولا حساباتك.</p><button class="secondary" onclick="go('sycode')">جرّب القسم</button></div>
 <div class="card"><div class="big">🗂️</div><h3>مشاريعي</h3><p class="muted">مشاريعك وقياساتك محفوظة على نفس الجهاز.</p><button class="secondary" onclick="go('projects')">افتح مشاريعي</button></div>
 </div></section>
 
@@ -261,9 +262,9 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 
 <section id="import" class="page">
 <div class="card"><h3>📥 استيراد المشاريع المستلمة</h3>
-<p class="muted">اختر ملف واحد أو أكثر من واتساب أو التنزيلات. بيقرأ: <b>نسخة مِعمار JSON</b>، <b>مخطط DXF</b>، <b>SVG</b>، <b>أسعار CSV/TXT</b>، <b>صورة مخطط</b>، وبيحفظ <b>PDF</b> للعرض. ملف <b>DWG</b> بينحفظ وبينبّهك تطلب من المهندس DXF أو PDF لأنه ما بينقرأ بالمتصفح.</p>
+<p class="muted">اختر ملف واحد أو أكثر من التنزيلات أو مجلد ملفات واتساب، أو من واتساب اضغط مشاركة واختر مِعمار. بيقرأ: <b>نسخة مِعمار JSON</b>، <b>مخطط DXF</b>، <b>SVG</b>، <b>أسعار CSV/TXT</b>، <b>صورة مخطط</b>، وبيحفظ <b>PDF</b> للعرض. ملف <b>DWG</b> بينحفظ وبينبّهك تطلب من المهندس DXF أو PDF لأنه ما بينقرأ بالمتصفح.</p>
 <div class="drop" id="dropZone">اضغط هون لاختيار الملفات المستلمة<br><span class="muted">أو اسحبها وحطها هون إذا عم تشتغل من كمبيوتر</span></div>
-<input type="file" id="importFile" multiple accept="*/*" style="margin-top:12px">
+<input type="file" id="importFile" multiple style="margin-top:12px">
 <label>أو الصق محتوى الملف هون</label><textarea id="importText" placeholder="الصق JSON أو DXF أو أسعار CSV هون"></textarea>
 <div class="actions"><button class="primary" style="background:#12b76a;color:#fff" onclick="doImport()">استيراد النص الملصق</button>
 <button class="secondary" onclick="pasteClipboard()">لصق من الحافظة</button></div>
@@ -286,12 +287,72 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 <div id="exportOut"></div></div>
 </section>
 
+
+<section id="sycode" class="page">
+<div class="card"><h3>🇸🇾 الكود العربي السوري 🧪 تجريبي</h3>
+<p class="muted">هالقسم <b>للمراجعة والتنبيه بس</b>. ما بيغير القياس، ولا الكميات، ولا الأسعار، ولا إعداداتك الحالية. إذا ما عجبك، طفيه وبيبقى كل شي متل ما كان.</p>
+<p class="muted">الكود الرئيسي هو <b>الكود العربي السوري لتصميم وتنفيذ المنشآت بالخرسانة المسلحة</b>، ومعو <b>14 ملحق</b>. أهمها لشغلنا: <b>(1) الأحمال</b>، <b>(2) الزلازل</b>، <b>(3) التفاصيل والرسومات</b>، <b>(5) الأساسات</b>.</p>
+<div class="warn">⚠️ الطبعة الرابعة <b>2012</b> منتشرة بالدراسات، وفي مواد جامعية بتشير لطبعة خامسة مطورة <b>2022</b>. لهيك الاعتماد النهائي هو الطبعة اللي بتطلبها جهة الترخيص والمهندس الدارس. أي رقم ما تأكدنا من مصدره، ما حطيناه كحكم.</div>
+<p><span class="pill" id="syStatus">التجربة مطفية</span></p>
+<p><button class="primary" id="syToggleBtn" onclick="syToggle()">تشغيل التجربة</button></p>
+</div>
+
+<div id="syTools" style="display:none">
+<div class="card"><h3>فحص نسبة تسليح عمود · أولي</h3>
+<p class="muted">مثال جاهز قابل للتعديل. النسبة = مساحة الحديد ÷ مساحة مقطع العمود × 100.</p>
+<div class="row">
+<div><label>عرض العمود سم</label><input id="syColW" type="text" inputmode="decimal" class="num" value="30"></div>
+<div><label>عمق العمود سم</label><input id="syColD" type="text" inputmode="decimal" class="num" value="60"></div>
+<div><label>عدد القضبان الطولية</label><input id="syBars" type="text" inputmode="decimal" class="num" value="12"></div>
+<div><label>قطر القضيب مم</label><input id="syDia" type="text" inputmode="decimal" class="num" value="16"></div>
+</div>
+<p><button class="primary" onclick="syCalcColumn()">احسب النسبة</button></p>
+<div id="syColOut"></div>
+<p class="muted">المجال المذكور بالمصدر الجامعي: نسبة مفضلة بين <b>1%</b> و<b>2.5%</b>، وحد أدنى <b>0.6%</b> بينذكر لحالة المقطع الأكبر من المطلوب. هاد فحص أولي، مو اعتماد تصميم.</p>
+</div>
+
+<div class="card"><h3>فحص نحافة عمود مستطيل · أولي</h3>
+<p class="muted">النسبة = طول التحنيب ÷ سماكة العمود باتجاه الفحص. إذا ما بتعرف طول التحنيب، حط الارتفاع الصافي تقريباً وخلي الحكم للمهندس.</p>
+<div class="row">
+<div><label>طول التحنيب أو الارتفاع الصافي م</label><input id="syLen" type="text" inputmode="decimal" class="num" value="3.2"></div>
+<div><label>سماكة العمود باتجاه الفحص سم</label><input id="syThick" type="text" inputmode="decimal" class="num" value="30"></div>
+</div>
+<p><button class="primary" onclick="syCalcSlender()">افحص النحافة</button></p>
+<div id="sySlenderOut"></div>
+<p class="muted">حسب المرجع الجامعي، العمود المستطيل بينعد <b>طويل</b> إذا زادت النسبة عن <b>12</b>، وساعتها بدو تحقيق تحنيب. طول التحنيب الحقيقي بيختلف حسب التقييد والجملة الإنشائية.</p>
+</div>
+
+<div class="card"><h3>قائمة استلام تسليح عمود قبل الصب</h3>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> عدد القضبان وأقطارها مطابقة للمخطط</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> توزيع القضبان منتظم ومو متجمع بجهة وحدة</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> الأساور موجودة ومكثفة عند العقد فوق وتحت</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> التراكب مو بمنطقة العقدة، ومو كلو بمستوى واحد</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> الغطاء الخرساني محقق حسب المخطط وبيئة التعرض، ومقاس فعلياً</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> ما في صدأ قشري مؤثر، ولا ازدحام حديد بيسبب تعشيش</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> صور توثيق لكل وجه قبل الصب</label>
+<label class="checkLine"><input type="checkbox" class="syCheck" onchange="syCheckCount()"> فحص أو موافقة المهندس قبل الصب</label>
+<div id="syCheckOut" class="warn" style="margin-top:12px">أنجزت 0 من 8</div>
+</div>
+
+<div class="card"><h3>تنبيهات زلازل وأساسات · مراجعة</h3>
+<p class="muted">• <b>ملحق (2) الزلازل:</b> الدراسة بتحدد المنطقة الزلزالية ونوع التربة وأهمية المنشأة والجملة الإنشائية. البرنامج ما بيحسب قوة زلزالية لحالو.</p>
+<p class="muted">• ما تلغي جدار قص أو عمود من المخطط بدون دراسة إنشائية.</p>
+<p class="muted">• <b>ملحق (5) الأساسات:</b> نوع الأساس وقدرة تحمل التربة من الدراسة وسبر التربة، مو من مساحة الأرض لحالها.</p>
+<p class="muted">• <b>ملحق (1) الأحمال</b> و<b>(3) التفاصيل والرسومات:</b> تغيير الاستعمال أو إضافة طابق بدو إعادة دراسة.</p>
+</div>
+
+<div class="card"><h3>مصادر هالتجربة</h3>
+<p class="muted">بنية الكود وملاحقو من صفحة <b>الكود العربي السوري</b>. حدود نسبة تسليح العمود ونحافتو من محاضرات <b>الأعمدة من البيتون المسلح</b> بجامعة المنارة. قائمة الاستلام من دليل <b>تسليح الأعمدة</b> بخان الهندسة. ما في رقم انحط من دون مصدر مذكور هون.</p>
+</div>
+</div>
+</section>
+
 <section id="settings" class="page"><div class="card"><h3>الإعدادات</h3>
 <label>لون التطبيق</label><div><button class="secondary" onclick="setTheme('#0f172a')">كحلي</button> <button class="secondary" onclick="setTheme('#14532d')">أخضر</button> <button class="secondary" onclick="setTheme('#581c87')">بنفسجي</button> <button class="secondary" onclick="setTheme('#7f1d1d')">خمري</button></div>
 <label>اللغة</label><div><span class="pill">العربية</span><span class="pill">English</span><span class="pill">Türkçe</span></div>
 <p class="muted">واجهة هالنسخة عربية، وأسماء العملات والوحدات واضحة للاستعمال باللغات الثلاث.</p></div></section>
 
-<section id="about" class="page"><div class="card"><h3>عن مِعمار</h3><p class="muted"><b>مِعمار عبيدا الحلبي</b><br>MI'MAR · نقطة، خط، قياس مضبوط<br>إصدار 1.5.4<br>© 2026 عبيدا الحلبي</p></div></section>
+<section id="about" class="page"><div class="card"><h3>عن مِعمار</h3><p class="muted"><b>مِعمار عبيدا الحلبي</b><br>MI'MAR · نقطة، خط، قياس مضبوط<br>إصدار 1.5.6 تجريبي · الكود السوري تحت التجربة<br>© 2026 عبيدا الحلبي</p></div></section>
 </main><footer>مِعمار عبيدا الحلبي © 2026</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -928,7 +989,7 @@ async function shareLastExport(){if(!lastExport)return;
  catch(e){if(e.name==='AbortError')return}
  const ok=await copyLastExport();
  if(!ok)exportStatus('المشاركة مو متاحة هون، استعمل زر تنزيل الملف الأخضر')}
-function backupObject(){return{app:'memar',version:'1.5.4',exportedAt:new Date().toISOString(),...state,received:receivedCache.map(({blob,...r})=>r)}}
+function backupObject(){return{app:'memar',version:'1.5.5',exportedAt:new Date().toISOString(),...state,received:receivedCache.map(({blob,...r})=>r)}}
 function exportBackup(target){showExport({filename:'memar-backup-'+stamp()+'.json',mime:'application/json;charset=utf-8',
  content:JSON.stringify(backupObject(),null,2),target:target||'exportOut'})}
 async function copyBackup(target){exportBackup(target);await copyLastExport()}
@@ -987,5 +1048,75 @@ ${ms?`<h2>القياسات</h2><ul>${ms}</ul>`:''}
 <button onclick="window.print()">طباعة / حفظ PDF</button></body></html>`}
 function exportReport(target){showExport({filename:'memar-report-'+stamp()+'.html',mime:'text/html;charset=utf-8',content:makeReport(),target:target||'exportOut'})}
 
-renderProjects();renderMeasures();calcSupplies();renderReceived();setTimeout(fitPlan,100);
+
+async function receiveSharedFiles(){
+ const q=new URLSearchParams(location.search);
+ if(!q.has('shared'))return;
+ history.replaceState(null,'',location.pathname);
+ go('import');
+ try{
+  const cache=await caches.open('memar-shared-v1');
+  const metaRes=await cache.match('./shared-manifest.json');
+  if(!metaRes)throw new Error('ما وصل ملف بالمشاركة، جرّب مرة تانية');
+  const meta=await metaRes.json();
+  const files=[];
+  for(const item of meta.files||[]){
+   const res=await cache.match(item.key);
+   if(!res)continue;
+   const blob=await res.blob();
+   files.push(new File([blob],item.name,{type:item.type||blob.type,lastModified:item.lastModified||Date.now()}));
+  }
+  await caches.delete('memar-shared-v1');
+  if(files.length){await handleFiles(files);return}
+  const sharedText=[meta.title,meta.text].filter(Boolean).join('\n').trim();
+  if(sharedText){$('importText').value=sharedText;$('importOut').innerHTML='<div class="warn">وصل نص بالمشاركة وحطيتو بالمربع، راجعو وبعدين اضغط استيراد النص الملصق</div>';return}
+  throw new Error('المشاركة وصلت فاضية');
+ }catch(e){
+  $('importOut').innerHTML='<div class="err">⚠️ '+esc(e.message||e)+'</div>';
+ }
+}
+
+
+function syEnabled(){try{return localStorage.getItem('memar_syrian_trial')==='1'}catch(e){return false}}
+function syApply(){
+ const on=syEnabled();
+ $('syTools').style.display=on?'block':'none';
+ $('syStatus').textContent=on?'التجربة شغالة · تنبيه بس، حساباتك ما بتتغير':'التجربة مطفية · إعداداتك الحالية شغالة متل ما هي';
+ $('syToggleBtn').textContent=on?'إطفاء التجربة':'تشغيل التجربة';
+}
+function syToggle(){
+ try{localStorage.setItem('memar_syrian_trial',syEnabled()?'0':'1')}catch(e){}
+ syApply();
+}
+function syCalcColumn(){
+ const w=numVal('syColW'),d=numVal('syColD'),bars=Math.round(numVal('syBars')),dia=numVal('syDia');
+ const out=$('syColOut');
+ if(!(w>0&&d>0&&bars>0&&dia>0)){out.innerHTML='<div class="err">⚠️ دخل أرقام أكبر من صفر بكل الخانات</div>';return}
+ const ac=w*d;
+ const as=bars*Math.PI*Math.pow(dia/10,2)/4;
+ const ratio=as/ac*100;
+ let verdict,cls;
+ if(ratio<0.6){verdict='🔴 تحت 0.6%، دون الحد الأدنى المذكور بالمصدر. راجع المهندس قبل أي تنفيذ.';cls='err'}
+ else if(ratio<1){verdict='🟠 بين 0.6% و1%، منطقة بدها تأكد مهندس، ممكن تنقبل بس إذا المقطع أكبر من المطلوب حسابياً.';cls='warn'}
+ else if(ratio<=2.5){verdict='🟢 ضمن المجال المفضل المذكور 1% إلى 2.5%. هاد ما بيغني عن مطابقة المخطط.';cls='ok'}
+ else{verdict='🔴 فوق 2.5%، فوق الحد الأعظمي المذكور بالمصدر، وازدحام الحديد بيصعب الصب. راجع المهندس، إلا إذا في حالة خاصة بالمخطط متل منطقة تراكب.';cls='err'}
+ out.innerHTML='<div class="'+cls+'">مساحة المقطع: <b>'+ac.toFixed(0)+' سم²</b><br>مساحة الحديد: <b>'+as.toFixed(2)+' سم²</b><br>نسبة التسليح: <b>'+ratio.toFixed(2)+'%</b><br>'+verdict+'</div>';
+}
+function syCalcSlender(){
+ const len=numVal('syLen'),thick=numVal('syThick');
+ const out=$('sySlenderOut');
+ if(!(len>0&&thick>0)){out.innerHTML='<div class="err">⚠️ دخل أرقام أكبر من صفر</div>';return}
+ const ratio=len*100/thick;
+ const long=ratio>12;
+ out.innerHTML='<div class="'+(long?'warn':'ok')+'">نسبة النحافة: <b>'+ratio.toFixed(2)+'</b> من حد <b>12</b><br>'+(long?'🟠 بينعد عمود طويل بهالاتجاه حسب المرجع، وبدو تحقيق تحنيب من المهندس.':'🟢 ما بينعد طويل بهالاتجاه حسب المرجع، بشرط يكون طول التحنيب المدخل صح.')+'</div>';
+}
+function syCheckCount(){
+ const boxes=document.querySelectorAll('.syCheck');
+ const done=[...boxes].filter(b=>b.checked).length;
+ $('syCheckOut').textContent='أنجزت '+done+' من '+boxes.length+(done===boxes.length?' · جاهز تطلب فحص المهندس قبل الصب ✅':'');
+ $('syCheckOut').className=done===boxes.length?'ok':'warn';
+ $('syCheckOut').style.marginTop='12px';
+}
+
+renderProjects();renderMeasures();calcSupplies();renderReceived();setTimeout(fitPlan,100);syApply();receiveSharedFiles();
 </script></body></html>
