@@ -113,7 +113,7 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>مِعمار</h1><div class="sub">عبيدا الحلبي · MI'MAR</div></div><div class="ver">1.5.6🧪</div></div></header>
+<header><div class="brand"><div class="logo">م</div><div><h1>مِعمار</h1><div class="sub">عبيدا الحلبي · MI'MAR</div></div><div class="ver">1.5.7🧪</div></div></header>
 <nav id="nav">
 <button data-page="home" class="active">البداية</button><button data-page="projects">مشاريعي</button><button data-page="measure">القياس والميزان</button><button data-page="supplies">المستلزمات والأسعار</button><button data-page="sycode">الكود السوري 🧪</button><button data-page="import">الملفات والتصدير</button><button data-page="settings">الإعدادات</button><button data-page="about">عن مِعمار</button>
 </nav>
@@ -143,7 +143,7 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 
 <section id="measure" class="page">
 <div class="card"><h3>📐 قياس المخطط متل برنامج CAD</h3>
-<label>صورة المخطط أو ملف DXF</label><input type="file" accept="image/*,.dxf,.svg" id="planFile">
+<label>صورة المخطط أو ملف DXF</label><input type="file" accept=".dxf,.svg,.png,.jpg,.jpeg,.webp,image/svg+xml,application/dxf" id="planFile">
 <div id="planInfo" class="muted">لسا ما في مخطط. ارفع صورة، أو ملف DXF من المهندس حتى ينقرأ الرسم والنصوص متل ما هي مكتوبة.</div>
 <p class="muted">نقرة لبداية المقطع، سحب للخط المستقيم، ونقرة ثانية للنهاية. العلامة الدائرية بتنسحب لضبط النقطة، والتقاط الأطراف بيقرّبها على خطوط المخطط.</p>
 <div id="measureStep" class="cadBar">اسحب علامة النقطة الدائرية لضبط موضع النقطة أو تحديد النقطة الأولى لمقطع الخط الجديد</div>
@@ -264,7 +264,7 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 <div class="card"><h3>📥 استيراد المشاريع المستلمة</h3>
 <p class="muted">اختر ملف واحد أو أكثر من التنزيلات أو مجلد ملفات واتساب، أو من واتساب اضغط مشاركة واختر مِعمار. بيقرأ: <b>نسخة مِعمار JSON</b>، <b>مخطط DXF</b>، <b>SVG</b>، <b>أسعار CSV/TXT</b>، <b>صورة مخطط</b>، وبيحفظ <b>PDF</b> للعرض. ملف <b>DWG</b> بينحفظ وبينبّهك تطلب من المهندس DXF أو PDF لأنه ما بينقرأ بالمتصفح.</p>
 <div class="drop" id="dropZone">اضغط هون لاختيار الملفات المستلمة<br><span class="muted">أو اسحبها وحطها هون إذا عم تشتغل من كمبيوتر</span></div>
-<input type="file" id="importFile" multiple style="margin-top:12px">
+<input type="file" id="importFile" multiple accept=".json,.dxf,.dwg,.svg,.csv,.txt,.pdf,.png,.jpg,.jpeg,.webp,application/json,application/pdf,text/csv,text/plain,image/svg+xml,application/dxf,application/acad,application/x-dwg,application/octet-stream" style="margin-top:12px">
 <label>أو الصق محتوى الملف هون</label><textarea id="importText" placeholder="الصق JSON أو DXF أو أسعار CSV هون"></textarea>
 <div class="actions"><button class="primary" style="background:#12b76a;color:#fff" onclick="doImport()">استيراد النص الملصق</button>
 <button class="secondary" onclick="pasteClipboard()">لصق من الحافظة</button></div>
@@ -352,7 +352,7 @@ input.num{font-size:19px;min-height:56px;text-align:center;direction:ltr}
 <label>اللغة</label><div><span class="pill">العربية</span><span class="pill">English</span><span class="pill">Türkçe</span></div>
 <p class="muted">واجهة هالنسخة عربية، وأسماء العملات والوحدات واضحة للاستعمال باللغات الثلاث.</p></div></section>
 
-<section id="about" class="page"><div class="card"><h3>عن مِعمار</h3><p class="muted"><b>مِعمار عبيدا الحلبي</b><br>MI'MAR · نقطة، خط، قياس مضبوط<br>إصدار 1.5.6 تجريبي · الكود السوري تحت التجربة<br>© 2026 عبيدا الحلبي</p></div></section>
+<section id="about" class="page"><div class="card"><h3>عن مِعمار</h3><p class="muted"><b>مِعمار عبيدا الحلبي</b><br>MI'MAR · نقطة، خط، قياس مضبوط<br>إصدار 1.5.7 تجريبي · الكود السوري تحت التجربة<br>© 2026 عبيدا الحلبي</p></div></section>
 </main><footer>مِعمار عبيدا الحلبي © 2026</footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -1116,6 +1116,21 @@ function syCheckCount(){
  $('syCheckOut').textContent='أنجزت '+done+' من '+boxes.length+(done===boxes.length?' · جاهز تطلب فحص المهندس قبل الصب ✅':'');
  $('syCheckOut').className=done===boxes.length?'ok':'warn';
  $('syCheckOut').style.marginTop='12px';
+}
+
+
+/* فتح ملف مباشرة بمِعمار من قائمة (فتح بواسطة) */
+if('launchQueue' in window){
+  window.launchQueue.setConsumer(async (params)=>{
+    try{
+      const handles=(params&&params.files)||[];
+      if(!handles.length)return;
+      go('import');
+      const files=[];
+      for(const h of handles){try{files.push(await h.getFile())}catch(e){}}
+      if(files.length)await handleFiles(files);
+    }catch(e){}
+  });
 }
 
 renderProjects();renderMeasures();calcSupplies();renderReceived();setTimeout(fitPlan,100);syApply();receiveSharedFiles();

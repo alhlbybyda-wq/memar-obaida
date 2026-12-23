@@ -1,4 +1,4 @@
-const CACHE = 'memar-1.5.6-trial-v1';
+const CACHE = 'memar-1.5.7-receive-fix-v1';
 const SHARED_CACHE = 'memar-shared-v1';
 const ASSETS = [
   './',

@@ -35,6 +35,7 @@
         {
           "name": "files",
           "accept": [
+            "*/*",
             ".dxf",
             ".dwg",
             ".pdf",
@@ -56,5 +57,41 @@
         }
       ]
     }
-  }
+  },
+  "file_handlers": [
+    {
+      "action": "./index.html",
+      "accept": {
+        "application/octet-stream": [
+          ".dwg",
+          ".dxf"
+        ],
+        "application/acad": [
+          ".dwg"
+        ],
+        "application/x-dwg": [
+          ".dwg"
+        ],
+        "application/dxf": [
+          ".dxf"
+        ],
+        "application/pdf": [
+          ".pdf"
+        ],
+        "application/json": [
+          ".json"
+        ],
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "text/csv": [
+          ".csv"
+        ],
+        "text/plain": [
+          ".txt"
+        ]
+      },
+      "launch_type": "single-client"
+    }
+  ]
 }
