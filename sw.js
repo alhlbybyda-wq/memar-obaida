@@ -1,4 +1,4 @@
-const CACHE = 'memar-obaida-v1.6.3';
+const CACHE = 'memar-obaida-v1.6.4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './logo.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
