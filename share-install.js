@@ -25,7 +25,7 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '#memar-share-bar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:2147483000;display:flex;gap:8px;direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;transition:opacity .25s ease,transform .25s ease}',
+    '#memar-share-bar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:110px;z-index:2147483000;display:flex;gap:8px;direction:rtl;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;transition:opacity .25s ease,transform .25s ease}',
     '#memar-share-bar.memar-hidden{opacity:0;pointer-events:none;transform:translateY(-10px)}',
     '.memar-action-btn{appearance:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:40px;padding:8px 14px;color:#fff;font-size:14px;font-weight:800;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}',
     '.memar-action-btn:active{transform:scale(.96)}',
